@@ -1,10 +1,29 @@
 import { getRequestHeader } from "@tanstack/react-start/server";
+import {
+  checkMemoryRateLimit,
+  clearMemoryRateLimit,
+  csvEscape,
+  safeEqual,
+  sanitizeSingleLine,
+  signAdminSession,
+  stripControlChars,
+  verifyAdminSession,
+} from "./security-core";
 
-type RateBucket = Map<string, { count: number; resetAt: number }>;
+export {
+  clearMemoryRateLimit as clearRateLimit,
+  csvEscape,
+  safeEqual,
+  sanitizeSingleLine,
+  signAdminSession,
+  stripControlChars,
+  verifyAdminSession,
+};
 
-const buckets = new Map<string, RateBucket>();
-const MAX_KEYS_PER_BUCKET = 2000;
-
+/**
+ * Extracts client IP. Behind Cloudflare, CF-Connecting-IP is authoritative and
+ * cannot be spoofed by client X-Forwarded-For headers.
+ */
 export function getClientIp(): string {
   const cfIp = getRequestHeader("cf-connecting-ip");
   if (cfIp) return cfIp.trim();
@@ -21,46 +40,93 @@ export function getClientIp(): string {
   return "unknown";
 }
 
-export function checkRateLimit(
+/**
+ * Distributed rate limiter using Upstash Redis REST API when configured,
+ * falling back to bounded in-memory sliding window for local development.
+ */
+export async function checkRateLimit(
   bucketName: string,
   key: string,
   limit: number,
   windowMs: number,
-): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  let bucket = buckets.get(bucketName);
-  if (!bucket) {
-    bucket = new Map();
-    buckets.set(bucketName, bucket);
-  }
+): Promise<{ allowed: boolean; retryAfterSec: number }> {
+  const upstashUrl = process.env["UPSTASH_REDIS_REST_URL"];
+  const upstashToken = process.env["UPSTASH_REDIS_REST_TOKEN"];
 
-  if (bucket.size > MAX_KEYS_PER_BUCKET) {
-    for (const [entryKey, entry] of bucket.entries()) {
-      if (entry.resetAt <= now) {
-        bucket.delete(entryKey);
+  if (upstashUrl && upstashToken) {
+    const windowSec = Math.max(1, Math.ceil(windowMs / 1000));
+    const redisKey = `rl:${bucketName}:${key}`;
+
+    try {
+      const res = await fetch(`${upstashUrl}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${upstashToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          ["INCR", redisKey],
+          ["EXPIRE", redisKey, windowSec, "NX"],
+          ["TTL", redisKey],
+        ]),
+        signal: AbortSignal.timeout(2000),
+      });
+
+      if (res.ok) {
+        const data = (await res.json()) as Array<{ result?: number }>;
+        const count = Number(data[0]?.result ?? 1);
+        const ttl = Math.max(1, Number(data[2]?.result ?? windowSec));
+        if (count > limit) {
+          return { allowed: false, retryAfterSec: ttl };
+        }
+        return { allowed: true, retryAfterSec: 0 };
       }
+    } catch (err) {
+      console.warn("Distributed rate-limit check failed, using memory fallback:", err);
     }
   }
 
-  const existing = bucket.get(key);
-  if (!existing || existing.resetAt <= now) {
-    bucket.set(key, { count: 1, resetAt: now + windowMs });
-    return { allowed: true, retryAfterSec: 0 };
-  }
-
-  if (existing.count >= limit) {
-    return {
-      allowed: false,
-      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
-    };
-  }
-
-  existing.count += 1;
-  return { allowed: true, retryAfterSec: 0 };
+  return checkMemoryRateLimit(bucketName, key, limit, windowMs);
 }
 
-export function clearRateLimit(bucketName: string, key: string) {
-  buckets.get(bucketName)?.delete(key);
+/**
+ * Verifies a Cloudflare Turnstile response token when TURNSTILE_SECRET_KEY is configured.
+ */
+export async function verifyTurnstileToken(
+  token: string | undefined,
+  remoteIp: string,
+): Promise<boolean> {
+  const secret = process.env["TURNSTILE_SECRET_KEY"];
+  if (!secret) {
+    return true;
+  }
+
+  if (!token || token.trim().length === 0) {
+    return false;
+  }
+
+  try {
+    const formData = new URLSearchParams();
+    formData.set("secret", secret);
+    formData.set("response", token.trim());
+    if (remoteIp !== "unknown") {
+      formData.set("remoteip", remoteIp);
+    }
+
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString(),
+      signal: AbortSignal.timeout(4000),
+    });
+
+    if (!res.ok) return false;
+    const payload = (await res.json()) as { success?: boolean };
+    return payload.success === true;
+  } catch (err) {
+    console.error("Turnstile verification error:", err);
+    return false;
+  }
 }
 
 /**
@@ -102,130 +168,4 @@ export function isHttpsRequest(): boolean {
   }
 
   return false;
-}
-
-/**
- * Strips CR/LF and control characters from single-line inputs to prevent
- * header/log/message injection.
- */
-export function stripControlChars(value: string, allowNewlines = false): string {
-  let out = "";
-  for (let i = 0; i < value.length; i++) {
-    const code = value.charCodeAt(i);
-    const isNewline = code === 10 || code === 13;
-    if ((code < 32 && !(allowNewlines && isNewline)) || code === 127) {
-      out += allowNewlines ? "" : " ";
-    } else {
-      out += value[i];
-    }
-  }
-  return out;
-}
-
-export function sanitizeSingleLine(value: string): string {
-  return stripControlChars(value, false).replace(/\s+/g, " ").trim();
-}
-
-export function safeEqual(a: string, b: string): boolean {
-  const enc = new TextEncoder();
-  const bufA = enc.encode(a);
-  const bufB = enc.encode(b);
-  const maxLen = Math.max(bufA.length, bufB.length);
-  let diff = bufA.length ^ bufB.length;
-
-  for (let i = 0; i < maxLen; i++) {
-    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
-  }
-
-  return diff === 0;
-}
-
-function toBase64Url(bytes: Uint8Array): string {
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function fromBase64Url(str: string): Uint8Array | null {
-  try {
-    const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
-    const binary = atob(padded);
-    const out = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      out[i] = binary.charCodeAt(i);
-    }
-    return out;
-  } catch {
-    return null;
-  }
-}
-
-async function importHmacKey(secret: string, usage: "sign" | "verify"): Promise<CryptoKey> {
-  return globalThis.crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(`rivora-session-key:${secret}`),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    [usage],
-  );
-}
-
-/**
- * Issues an HMAC-SHA256 signed, expiring session token.
- */
-export async function signAdminSession(secret: string, ttlMs: number): Promise<string> {
-  const nonceBytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(nonceBytes);
-
-  const payload = JSON.stringify({
-    v: 1,
-    exp: Date.now() + ttlMs,
-    n: toBase64Url(nonceBytes),
-  });
-
-  const payloadEncoded = toBase64Url(new TextEncoder().encode(payload));
-  const key = await importHmacKey(secret, "sign");
-  const signature = await globalThis.crypto.subtle.sign(
-    "HMAC",
-    key,
-    new TextEncoder().encode(payloadEncoded),
-  );
-
-  return `${payloadEncoded}.${toBase64Url(new Uint8Array(signature))}`;
-}
-
-export async function verifyAdminSession(token: string, secret: string): Promise<boolean> {
-  const parts = token.split(".");
-  if (parts.length !== 2) return false;
-
-  const [payloadEncoded, sigEncoded] = parts;
-  if (!payloadEncoded || !sigEncoded) return false;
-
-  const sigBytes = fromBase64Url(sigEncoded);
-  if (!sigBytes) return false;
-
-  try {
-    const key = await importHmacKey(secret, "verify");
-    const sigBuffer = new Uint8Array(sigBytes).buffer;
-    const valid = await globalThis.crypto.subtle.verify(
-      "HMAC",
-      key,
-      sigBuffer,
-      new TextEncoder().encode(payloadEncoded),
-    );
-    if (!valid) return false;
-
-    const payloadBytes = fromBase64Url(payloadEncoded);
-    if (!payloadBytes) return false;
-
-    const parsed = JSON.parse(new TextDecoder().decode(payloadBytes)) as {
-      v?: unknown;
-      exp?: unknown;
-    };
-    return parsed.v === 1 && typeof parsed.exp === "number" && parsed.exp > Date.now();
-  } catch {
-    return false;
-  }
 }

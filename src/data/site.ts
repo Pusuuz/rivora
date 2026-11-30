@@ -232,7 +232,10 @@ export type SiteCopy = {
       companyShort: string;
       emailInvalid: string;
       messageShort: string;
+      consentRequired: string;
     };
+    consentLabel: string;
+    consentPolicyLabel: string;
     submitIdle: string;
     submitBusy: string;
     footnote: string;
@@ -819,7 +822,11 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         companyShort: "Please enter at least 2 characters for your company.",
         emailInvalid: "Please enter a valid email address.",
         messageShort: "Please write at least 10 characters about your project.",
+        consentRequired: "Please confirm your consent to process your inquiry.",
       },
+      consentLabel:
+        "I agree to the processing of my inquiry details (stored securely and routed to our team via Telegram) under the",
+      consentPolicyLabel: "Privacy Policy",
       submitIdle: "Send request",
       submitBusy: "Sending request…",
       footnote: "No obligation · Free initial consultation · NDA available on request",
@@ -883,9 +890,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           title: "Privacy Policy",
           updated: "Updated 2026",
           paragraphs: [
-            "RIVORA collects only the contact and project information you voluntarily submit through our consultation form (name, company, email, phone/Telegram, and project description).",
-            "Submitted inquiries are stored securely in our private database and routed internally to our engineering team solely to prepare your technical consultation and proposal.",
-            "We never sell, rent, or share client contact details with third-party advertisers. To request deletion of your data at any time, email hello@rivora.uz.",
+            "RIVORA collects only the contact and project details you voluntarily submit through our form (name, company, email, phone/Telegram, and project description) after explicit consent.",
+            "Inquiries are stored in our access-controlled Supabase database and dispatched internally via Telegram Bot API so our engineering team can respond within 2 business hours.",
+            "We retain lead records only for active consultation and project delivery (up to 12 months if inactive) and never sell or share them with advertisers. Email hello@rivora.uz anytime to export or delete your data.",
           ],
         },
         terms: {
@@ -1470,7 +1477,11 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         companyShort: "Укажите название компании (минимум 2 символа).",
         emailInvalid: "Введите корректный email адрес.",
         messageShort: "Опишите задачу подробнее (минимум 10 символов).",
+        consentRequired: "Подтвердите согласие на обработку заявки.",
       },
+      consentLabel:
+        "Я согласен на обработку данных заявки (хранение в БД и уведомление инженеров в Telegram) согласно",
+      consentPolicyLabel: "Политике конфиденциальности",
       submitIdle: "Отправить заявку",
       submitBusy: "Отправляем…",
       footnote: "Без обязательств · Бесплатная консультация · NDA по запросу",
@@ -1534,9 +1545,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           title: "Политика конфиденциальности",
           updated: "Обновлено в 2026",
           paragraphs: [
-            "RIVORA собирает только те контактные данные, которые вы добровольно указываете в форме обратной связи (имя, компания, email, телефон/Telegram и описание задачи).",
-            "Заявки надёжно сохраняются в нашей защищённой базе и используются исключительно для подготовки технического решения и связи с вами.",
-            "Мы никогда не передаём ваши данные третьим лицам. Для удаления данных напишите на hello@rivora.uz.",
+            "RIVORA собирает только те контактные данные, которые вы добровольно отправляете после явного согласия (имя, компания, email, телефон/Telegram и описание задачи).",
+            "Заявки сохраняются в защищённой базе Supabase (с включённым RLS) и пересылаются во внутренний канал команды через Telegram Bot API для оперативного ответа.",
+            "Данные хранятся на срок консультации и не дольше 12 месяцев при отсутствии активного проекта, и никогда не передаются рекламным сетям. Для удаления напишите на hello@rivora.uz.",
           ],
         },
         terms: {
@@ -2142,7 +2153,11 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         companyShort: "Kompaniya nomini kiriting (kamida 2 ta belgi).",
         emailInvalid: "To‘g‘ri email manzilini kiriting.",
         messageShort: "Loyiha haqida kamida 10 ta belgi yozing.",
+        consentRequired: "Ma’lumotlarni qayta ishlashga rozilikni tasdiqlang.",
       },
+      consentLabel:
+        "Ariza ma’lumotlarini qayta ishlashga (bazada saqlash va jamoaga Telegram orqali yuborishga) roziman —",
+      consentPolicyLabel: "Maxfiylik siyosati",
       submitIdle: "So‘rov yuborish",
       submitBusy: "Yuborilmoqda…",
       footnote: "Majburiyatsiz · Bepul maslahat · So‘rov bo‘yicha NDA",
@@ -2206,9 +2221,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           title: "Maxfiylik siyosati",
           updated: "2026-yil yangilangan",
           paragraphs: [
-            "RIVORA faqat aloqa formasi orqali o‘zingiz ixtiyoriy yuborgan ma’lumotlarni (ism, kompaniya, email, telefon/Telegram va loyiha tavsifi) qabul qiladi.",
-            "Yuborilgan murojaatlar himoyalangan bazamizda saqlanadi va faqat texnik taklif tayyorlash hamda siz bilan bog‘lanish uchun ishlatiladi.",
-            "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. O‘chirish uchun hello@rivora.uz manziliga yozing.",
+            "RIVORA faqat sizning aniq roziligingiz asosida yuborilgan ma’lumotlarni (ism, kompaniya, email, telefon/Telegram va loyiha tavsifi) qabul qiladi.",
+            "Murojaatlar RLS bilan himoyalangan Supabase bazasida saqlanadi va tezkor javob berish uchun Telegram Bot API orqali muhandislar jamoamizga yuboriladi.",
+            "Ma’lumotlar maslahat davrida (faol bo‘lmasa ko‘pi bilan 12 oy) saqlanadi va uchinchi shaxslarga sotilmaydi. O‘chirish uchun hello@rivora.uz manziliga yozing.",
           ],
         },
         terms: {

@@ -18,16 +18,24 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 const LOCALE_KEY = "rivora_locale";
 const THEME_KEY = "rivora_theme";
 
-export function SiteProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+export function SiteProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: Locale | undefined;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale ?? "en");
   const [theme, setThemeState] = useState<Theme>("dark");
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      const savedLocale = window.localStorage.getItem(LOCALE_KEY);
-      if (savedLocale === "en" || savedLocale === "ru" || savedLocale === "uz") {
-        setLocaleState(savedLocale);
+      if (!initialLocale) {
+        const savedLocale = window.localStorage.getItem(LOCALE_KEY);
+        if (savedLocale === "en" || savedLocale === "ru" || savedLocale === "uz") {
+          setLocaleState(savedLocale);
+        }
       }
 
       const savedTheme = window.localStorage.getItem(THEME_KEY);
@@ -38,14 +46,23 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage errors in restricted contexts
     }
-  }, []);
+  }, [initialLocale]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    document.documentElement.lang = next;
     try {
       window.localStorage.setItem(LOCALE_KEY, next);
+      const p = window.location.pathname;
+      if (p === "/" || p === "/en" || p === "/ru" || p === "/uz") {
+        window.history.replaceState(null, "", `/${next}`);
+      }
     } catch {
-      // Ignore storage errors
+      // Ignore storage/history errors
     }
   }, []);
 

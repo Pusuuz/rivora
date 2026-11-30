@@ -10,6 +10,7 @@ import {
   safeEqual,
   signAdminSession,
   verifyAdminSession,
+  verifyTurnstileToken,
 } from "./security";
 
 const LEAD_STATUSES = ["new", "contacted", "in_progress", "completed"] as const;
@@ -103,6 +104,7 @@ export const adminLogin = createServerFn({ method: "POST" })
   .validator(
     z.object({
       password: z.string().min(1).max(200),
+      turnstileToken: z.string().max(2048).optional(),
     }),
   )
   .handler(async ({ data }) => {
@@ -111,11 +113,19 @@ export const adminLogin = createServerFn({ method: "POST" })
     }
 
     const ip = getClientIp();
-    const rate = checkRateLimit("admin_login", ip, 5, 15 * 60 * 1000);
+    const rate = await checkRateLimit("admin_login", ip, 5, 15 * 60 * 1000);
     if (!rate.allowed) {
       return {
         success: false,
         error: `Too many login attempts. Try again in ${Math.ceil(rate.retryAfterSec / 60)} min.`,
+      };
+    }
+
+    const turnstileOk = await verifyTurnstileToken(data.turnstileToken, ip);
+    if (!turnstileOk) {
+      return {
+        success: false,
+        error: "Verification failed. Please reload and try again.",
       };
     }
 
@@ -179,6 +189,7 @@ export const getAdminLeads = createServerFn({ method: "GET" }).handler(async () 
       {
         method: "GET",
         headers: sb.headers,
+        signal: AbortSignal.timeout(8000),
       },
     );
 
@@ -235,6 +246,7 @@ export const updateLeadStatus = createServerFn({ method: "POST" })
           Prefer: "return=minimal",
         },
         body: JSON.stringify({ status: data.status }),
+        signal: AbortSignal.timeout(8000),
       });
 
       if (!response.ok) {
@@ -270,6 +282,7 @@ export const deleteLead = createServerFn({ method: "POST" })
       const response = await fetch(`${sb.baseUrl}/leads?id=eq.${encodeURIComponent(data.id)}`, {
         method: "DELETE",
         headers: sb.headers,
+        signal: AbortSignal.timeout(8000),
       });
 
       if (!response.ok) {

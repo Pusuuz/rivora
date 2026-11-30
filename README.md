@@ -1,33 +1,51 @@
-# RIVORA Platform
+# RIVORA Web Platform & Lead CRM
 
-Full-stack web platform and lead management CRM for **RIVORA** — AI business automation, custom CRM/ERP, clinic systems, and Telegram bots.
+Marketing platform, interactive product showcase, localized SEO routes (`/`, `/en`, `/ru`, `/uz`), and lead management CRM (`/admin`) for **RIVORA**.
 
-## Architecture & Stack
+> **Scope Transparency:** The live production backend powers multilingual landing pages, interactive ROI estimation, validated lead submission into Supabase, Telegram notifications, and the `/admin` lead pipeline CRM. The Command Center dashboard and module previews (`Rivora CRM`, `Rivora ERP`, `Rivora Clinic`, `Rivora HR`, `Rivora AI`) on the landing page are interactive client-side product demonstrations.
 
-- **Framework:** TanStack Start (React 19 + TanStack Router + SSR Server Functions)
+## Stack
+
+- **Framework:** TanStack Start (React 19 + TanStack Router SSR + Server Functions)
 - **Styling & Motion:** Tailwind CSS v4 + Framer Motion (`motion/react`) + Lucide icons
-- **Backend Storage & Alerts:** Supabase REST API (`leads` table) + Telegram Bot API notifications
-- **Runtime / Deploy Target:** Vite 8 + Nitro (`cloudflare-module` preset)
+- **Database & Alerts:** Supabase PostgreSQL (REST + RLS) & Telegram Bot API
+- **Runtime / Edge Target:** Vite 8 + Nitro (`3.0.260603-beta`, `cloudflare-module` preset — pinned to match `@tanstack/react-start` v1.168+)
+- **License:** Proprietary (see [LICENSE](./LICENSE))
 
-## Key Features
+## Lead Flow Architecture
 
-- **Multilingual UI (`EN / RU / UZ`):** Instant language switching across navigation, hero preview, services, ROI calculator, pricing, FAQ, legal modals, and contact form.
-- **Interactive Product Demos:**
-  - 3-tab Command Center preview in Hero (`Operations`, `AI Qualifier`, `Clinic & Bot`)
-  - Modular suite switcher (`Rivora CRM`, `Rivora ERP`, `Rivora Clinic`, `Rivora HR`, `Rivora AI`)
-  - Interactive ROI Estimator with dynamic tier recommendation and direct pre-fill into the lead form
-- **Admin CRM (`/admin`):**
-  - Pipeline KPIs (`Total`, `New`, `Contacted`, `In progress`, `Completed`)
-  - Search, status filtering, status updates, safe lead deletion confirmation, and formula-safe CSV export
+```text
+Visitor Form (/en, /ru, /uz)
+  ├─ Client validation + Privacy consent checkbox + Honeypot
+  └─ POST Server Function (submitContact)
+       ├─ Same-Origin / Sec-Fetch-Site check
+       ├─ CF-Connecting-IP rate limit (Upstash Redis or memory fallback)
+       ├─ Optional Cloudflare Turnstile verification
+       ├─ 1) Persist lead -> Supabase `public.leads` (RLS insert-only, 8s timeout)
+       └─ 2) Best-effort alert -> Telegram Bot API (5s timeout, non-blocking)
+                                    │
+                                    ▼
+                        Admin CRM (/admin)
+               HMAC-SHA256 HttpOnly cookie + Supabase Secret Key
+```
 
-## Security Model
+## Implemented vs. Roadmap
 
-- **Session Auth:** HMAC-SHA256 signed expiring session tokens (`HttpOnly`, `SameSite=Strict`, `Secure` on HTTPS) verified with constant-time comparison.
-- **Abuse & CSRF Protection:** Same-origin (`Origin` / `Sec-Fetch-Site`) verification on mutating server functions, sliding-window IP rate limiting on `/admin` login and contact submission, and an invisible anti-bot honeypot field.
-- **Transport & Browser Hardening:** Strict `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `no-store` cache policy, and `X-Robots-Tag: noindex, nofollow` on `/admin` and server RPCs.
-- **Sanitization:** Control-character stripping on lead fields and CSV formula-injection escaping (`=`, `+`, `-`, `@`) on exports.
+### Live Today
+- Localized SSR routes: `/`, `/en`, `/ru`, `/uz` with canonical tags, `hreflang`, JSON-LD (`Organization`, `FAQPage`), `sitemap.xml`, `robots.txt`, and `og-image.svg`
+- Dual theme (`Obsidian` dark & `Daylight` architectural light) with theme-reactive UI elements
+- Interactive IDE code execution window, Command Center preview, and ROI calculator
+- Supabase RLS schema (`supabase/migrations/20261130000000_create_leads.sql`) + Telegram alerts
+- Protected `/admin` leads CRM with status tracking, search, filter, safe deletion confirmation, and formula-escaped CSV export
 
-## Local Development
+### Planned / Next Phase
+- Migrate `/admin` single-password auth to Supabase Auth with individual accounts, MFA, and audit logs
+- Enforce Cloudflare WAF Rate Limiting rules & Turnstile widget in production DNS
+- Dedicated standalone deployments for `Rivora Clinic`, `Rivora CRM`, and `Rivora ERP` client portals
+
+## Local Setup
+
+Requires Node.js `>=20` (`.nvmrc` targets `22`) and `npm`.
 
 ```bash
 npm install
@@ -35,29 +53,16 @@ cp .env.example .env
 npm run dev
 ```
 
+Apply the database migration in `supabase/migrations/20261130000000_create_leads.sql` to your Supabase project before testing lead submissions.
+
 ## Scripts
 
-- `npm run dev` — Start development server
-- `npm run build` — Build client, SSR, and Nitro production bundle
-- `npm run preview` — Preview production build locally
+- `npm run dev` — Start SSR development server
 - `npm run lint` — Run ESLint + Prettier checks
-- `npm run format` — Format source files with Prettier
+- `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
+- `npm test` — Run unit tests (`node --test tests/*.test.ts`)
+- `npm run build` — Build client, SSR, and Cloudflare Nitro bundle
 
-## Required Environment Variables
+## Security
 
-See `.env.example` for required server-side secrets. Never expose `SUPABASE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, or `RIVORA_ADMIN_*` variables with a `VITE_` prefix.
-
-### Expected Supabase `leads` Table Schema
-
-```sql
-create table if not exists public.leads (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  company text not null,
-  email text not null,
-  phone text,
-  message text not null,
-  status text not null default 'new',
-  created_at timestamptz not null default now()
-);
-```
+See [SECURITY.md](./SECURITY.md) for the security architecture and vulnerability disclosure instructions.

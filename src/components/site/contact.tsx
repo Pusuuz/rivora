@@ -18,6 +18,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./reveal";
@@ -28,9 +35,12 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function Contact() {
   const { locale, selectedOffer, setSelectedOffer } = useSite();
   const copy = siteCopy[locale].contact;
+  const privacyDoc = siteCopy[locale].footer.legal.privacy;
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -46,6 +56,7 @@ export function Contact() {
     const phone = String(formData.get("phone") ?? "").trim();
     const rawMessage = String(formData.get("message") ?? "").trim();
     const website = String(formData.get("website") ?? "").trim();
+    const turnstileToken = String(formData.get("cf-turnstile-response") ?? "").trim();
 
     if (name.length < 2) {
       setFormError(copy.validation.nameShort);
@@ -63,6 +74,10 @@ export function Contact() {
       setFormError(copy.validation.messageShort);
       return;
     }
+    if (!consent) {
+      setFormError(copy.validation.consentRequired);
+      return;
+    }
 
     const message = selectedOffer ? `[Selected: ${selectedOffer}]\n\n${rawMessage}` : rawMessage;
 
@@ -76,7 +91,9 @@ export function Contact() {
           email,
           phone,
           message,
+          consent: true,
           website,
+          ...(turnstileToken ? { turnstileToken } : {}),
         },
       });
 
@@ -88,6 +105,7 @@ export function Contact() {
       }
 
       form.reset();
+      setConsent(false);
       setSubmitted(true);
       toast.success(copy.toastSuccessTitle, {
         description: copy.toastSuccessBody,
@@ -102,6 +120,8 @@ export function Contact() {
       setSubmitting(false);
     }
   };
+
+  const errorId = formError ? "contact-form-error" : undefined;
 
   return (
     <Section id="contact">
@@ -178,7 +198,12 @@ export function Contact() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} noValidate className="glass relative rounded-3xl p-6 sm:p-8">
+            <form
+              onSubmit={onSubmit}
+              noValidate
+              aria-describedby={errorId}
+              className="glass relative rounded-3xl p-6 sm:p-8"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
@@ -186,6 +211,7 @@ export function Contact() {
                 <label htmlFor="website">Website</label>
                 <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
+
               {selectedOffer ? (
                 <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-primary/35 bg-primary/12 px-3.5 py-2.5 text-xs">
                   <div className="flex min-w-0 items-center gap-2">
@@ -212,6 +238,8 @@ export function Contact() {
                     name="name"
                     required
                     minLength={2}
+                    aria-invalid={Boolean(formError)}
+                    aria-describedby={errorId}
                     placeholder={copy.fields.namePlaceholder}
                     className="h-11 rounded-xl bg-card/70"
                   />
@@ -224,6 +252,8 @@ export function Contact() {
                     name="company"
                     required
                     minLength={2}
+                    aria-invalid={Boolean(formError)}
+                    aria-describedby={errorId}
                     placeholder={copy.fields.companyPlaceholder}
                     className="h-11 rounded-xl bg-card/70"
                   />
@@ -236,6 +266,8 @@ export function Contact() {
                     name="email"
                     type="email"
                     required
+                    aria-invalid={Boolean(formError)}
+                    aria-describedby={errorId}
                     placeholder={copy.fields.emailPlaceholder}
                     className="h-11 rounded-xl bg-card/70"
                   />
@@ -246,6 +278,7 @@ export function Contact() {
                   <Input
                     id="phone"
                     name="phone"
+                    aria-describedby={errorId}
                     placeholder={copy.fields.phonePlaceholder}
                     className="h-11 rounded-xl bg-card/70"
                   />
@@ -260,13 +293,45 @@ export function Contact() {
                   required
                   minLength={10}
                   rows={5}
+                  aria-invalid={Boolean(formError)}
+                  aria-describedby={errorId}
                   placeholder={copy.fields.messagePlaceholder}
                   className="rounded-xl bg-card/70"
                 />
               </div>
 
+              {/* Explicit data processing consent */}
+              <div className="mt-4 flex items-start gap-2.5">
+                <input
+                  id="contact-consent"
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  aria-describedby={errorId}
+                  className="mt-1 size-4 shrink-0 cursor-pointer rounded border-border accent-primary"
+                />
+                <label
+                  htmlFor="contact-consent"
+                  className="cursor-pointer text-xs leading-relaxed text-muted-foreground"
+                >
+                  {copy.consentLabel}{" "}
+                  <button
+                    type="button"
+                    onClick={() => setPrivacyOpen(true)}
+                    className="cursor-pointer font-medium text-primary underline underline-offset-2 hover:opacity-85"
+                  >
+                    {copy.consentPolicyLabel}
+                  </button>
+                  .
+                </label>
+              </div>
+
               {formError ? (
-                <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
+                <div
+                  id="contact-form-error"
+                  role="alert"
+                  className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive"
+                >
                   {formError}
                 </div>
               ) : null}
@@ -288,6 +353,23 @@ export function Contact() {
           )}
         </Reveal>
       </div>
+
+      <Dialog open={privacyOpen} onOpenChange={setPrivacyOpen}>
+        <DialogContent className="glass rounded-3xl border-border bg-card/95 text-foreground sm:max-w-lg">
+          <DialogHeader>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              {privacyDoc.updated}
+            </p>
+            <DialogTitle className="mt-1 text-xl">{privacyDoc.title}</DialogTitle>
+            <DialogDescription className="sr-only">{privacyDoc.title}</DialogDescription>
+          </DialogHeader>
+          <div className="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {privacyDoc.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
     </Section>
   );
 }

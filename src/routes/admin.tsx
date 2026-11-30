@@ -27,6 +27,7 @@ import {
   updateLeadStatus,
   type AdminLead,
 } from "@/lib/admin";
+import { csvEscape } from "@/lib/security-core";
 import { Logo } from "@/components/site/logo";
 import { cn } from "@/lib/utils";
 
@@ -63,11 +64,6 @@ const statusOptions: Array<{
   { value: "in_progress", label: "In progress" },
   { value: "completed", label: "Completed" },
 ];
-
-function csvEscape(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  return `"${safe.replace(/"/g, '""')}"`;
-}
 
 function safeTelHref(phone: string): string {
   const cleaned = phone.replace(/[^\d+\-() ]/g, "");

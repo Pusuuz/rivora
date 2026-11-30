@@ -20,10 +20,11 @@ async function getServerEntry(): Promise<ServerEntry> {
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: https:",
+  "frame-src https://challenges.cloudflare.com",
   "connect-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -45,6 +46,12 @@ function applySecurityHeaders(response: Response, request: Request): Response {
     headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
     headers.set("Pragma", "no-cache");
     headers.set("X-Robots-Tag", "noindex, nofollow");
+  } else if (
+    response.status === 200 &&
+    !headers.has("Cache-Control") &&
+    (pathname === "/" || pathname === "/en" || pathname === "/ru" || pathname === "/uz")
+  ) {
+    headers.set("Cache-Control", "public, max-age=300, stale-while-revalidate=86400");
   }
 
   return new Response(response.body, {

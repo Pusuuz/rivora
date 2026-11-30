@@ -115,7 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("rivora_theme")==="light")document.documentElement.classList.add("light")}catch(e){}',
+              'try{if(localStorage.getItem("rivora_theme")==="light")document.documentElement.classList.add("light");var p=location.pathname;if(p==="/ru"||p==="/uz"||p==="/en")document.documentElement.lang=p.slice(1)}catch(e){}',
           }}
         />
       </head>
