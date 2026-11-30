@@ -23,8 +23,9 @@ export function DashboardPreview() {
       transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="relative mx-auto w-full max-w-5xl"
     >
+      {/* Subtle ambient glow */}
       <div
-        className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 animate-pulse-glow blur-3xl"
+        className="pointer-events-none absolute -inset-x-10 -top-8 bottom-0 animate-pulse-glow blur-3xl"
         style={{ backgroundImage: "var(--gradient-mesh)" }}
         aria-hidden="true"
       />
@@ -241,30 +242,22 @@ export function DashboardPreview() {
         </div>
       </div>
 
-      {/* Floating telemetry pills positioned cleanly within viewport */}
+      {/* Compact corner telemetry chip */}
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.75, duration: 0.55 }}
-        className="glass absolute top-1/3 -left-8 hidden animate-float rounded-2xl px-4 py-3 2xl:-left-14 xl:block"
+        className="glass absolute -right-4 -bottom-5 hidden animate-float items-center gap-3 rounded-2xl px-4 py-2.5 xl:flex"
       >
-        <p className="text-[11px] text-muted-foreground">{copy.floatingLeftLabel}</p>
-        <p className="mt-0.5 font-mono text-lg font-semibold tracking-tight">
-          {copy.floatingLeftValue}
-        </p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.9, duration: 0.55 }}
-        style={{ animationDelay: "1.4s" }}
-        className="glass absolute -right-8 bottom-14 hidden animate-float rounded-2xl px-4 py-3 2xl:-right-14 xl:block"
-      >
-        <p className="text-[11px] text-muted-foreground">{copy.floatingRightLabel}</p>
-        <p className="mt-0.5 font-mono text-lg font-semibold tracking-tight text-accent">
-          {copy.floatingRightValue}
-        </p>
+        <span className="size-2 animate-pulse rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" />
+        <div>
+          <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            {copy.floatingRightLabel}
+          </p>
+          <p className="font-mono text-base font-semibold text-foreground">
+            {copy.floatingRightValue}
+          </p>
+        </div>
       </motion.div>
     </motion.div>
   );

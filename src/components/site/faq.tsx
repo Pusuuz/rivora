@@ -19,13 +19,18 @@ export function Faq() {
 
       <Reveal className="mx-auto mt-12 max-w-3xl">
         <Accordion type="single" collapsible className="glass rounded-3xl px-6 py-2">
-          {copy.items.map((item) => (
+          {copy.items.map((item, i) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
               <AccordionTrigger className="cursor-pointer text-left text-sm font-medium hover:no-underline sm:text-base">
-                {item.question}
+                <span className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.question}</span>
+                </span>
               </AccordionTrigger>
 
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className="pl-7 text-sm leading-relaxed text-muted-foreground">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

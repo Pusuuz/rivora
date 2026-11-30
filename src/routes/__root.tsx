@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0b0f19" },
+      { name: "theme-color", content: "#08090d" },
       { title: "RIVORA — AI Business Automation" },
       { name: "description", content: "AI-powered business automation from Uzbekistan." },
       { name: "author", content: "RIVORA" },

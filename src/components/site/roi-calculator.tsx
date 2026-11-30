@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "motion/react";
 import { ArrowRight, Calculator, Sparkles } from "lucide-react";
 import { siteCopy } from "@/data/site";
 import { useSite } from "@/lib/site-context";
@@ -17,7 +18,6 @@ export function RoiCalculator() {
 
   const industry = copy.industries.find((item) => item.id === industryId) ?? copy.industries[0]!;
 
-  // 65% of repetitive manual ops hours reclaimed via CRM/Bot/AI automation
   const hoursSaved = Math.round(teamSize * manualHours * 4.3 * 0.65);
   const monthlySavings = Math.round(hoursSaved * 11 * industry.multiplier);
 
@@ -33,10 +33,16 @@ export function RoiCalculator() {
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
       <Reveal className="mt-12">
-        <div className="glass grid gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="glass relative grid gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div
+            className="pointer-events-none absolute inset-x-12 top-0 h-px opacity-70"
+            style={{ backgroundImage: "var(--gradient-brand)" }}
+            aria-hidden="true"
+          />
+
           <div className="space-y-7">
             <div>
-              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                 {copy.industryLabel}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -48,13 +54,20 @@ export function RoiCalculator() {
                       type="button"
                       onClick={() => setIndustryId(item.id)}
                       className={cn(
-                        "cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-medium transition-all sm:text-sm",
+                        "relative cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm",
                         selected
-                          ? "border-primary/50 bg-primary/15 text-foreground shadow-[0_0_20px_-8px_var(--color-primary)]"
+                          ? "border-primary/50 text-primary-foreground"
                           : "border-border bg-card/50 text-muted-foreground hover:border-white/20 hover:text-foreground",
                       )}
                     >
-                      {item.label}
+                      {selected ? (
+                        <motion.span
+                          layoutId="roi-industry-pill"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          className="absolute inset-0 rounded-[11px] bg-primary shadow-sm"
+                        />
+                      ) : null}
+                      <span className="relative">{item.label}</span>
                     </button>
                   );
                 })}
@@ -66,7 +79,7 @@ export function RoiCalculator() {
                 <label htmlFor="roi-team" className="text-sm font-medium">
                   {copy.teamSizeLabel}
                 </label>
-                <span className="rounded-lg border border-border bg-secondary/70 px-2.5 py-1 font-mono text-xs font-semibold text-foreground">
+                <span className="rounded-lg border border-border bg-secondary/70 px-2.5 py-1 font-mono text-xs font-semibold text-primary">
                   {teamSize}
                 </span>
               </div>
@@ -86,7 +99,7 @@ export function RoiCalculator() {
                 <label htmlFor="roi-hours" className="text-sm font-medium">
                   {copy.manualHoursLabel}
                 </label>
-                <span className="rounded-lg border border-border bg-secondary/70 px-2.5 py-1 font-mono text-xs font-semibold text-foreground">
+                <span className="rounded-lg border border-border bg-secondary/70 px-2.5 py-1 font-mono text-xs font-semibold text-accent">
                   {manualHours} {copy.hrsUnit}
                 </span>
               </div>
@@ -102,19 +115,13 @@ export function RoiCalculator() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card/80 p-6 sm:p-7">
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-px"
-              style={{ backgroundImage: "var(--gradient-brand)" }}
-              aria-hidden="true"
-            />
-
+          <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-[#090a0e]/90 p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
                 <Calculator className="size-3.5" />
                 {industry.label}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-primary/35 bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
+              <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
                 <Sparkles className="size-3" />
                 {recommendedTier}
               </span>
@@ -123,7 +130,7 @@ export function RoiCalculator() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 <p className="text-xs text-muted-foreground">{copy.hoursSavedLabel}</p>
-                <p className="text-brand-gradient mt-1.5 font-mono text-3xl font-bold tracking-tight">
+                <p className="text-brand-gradient mt-1.5 font-mono text-3xl font-bold tabular-nums tracking-tight">
                   {hoursSaved.toLocaleString()} {copy.hrsUnit}
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
@@ -134,7 +141,7 @@ export function RoiCalculator() {
 
               <div>
                 <p className="text-xs text-muted-foreground">{copy.monthlySavingsLabel}</p>
-                <p className="mt-1.5 font-mono text-3xl font-bold tracking-tight text-foreground">
+                <p className="mt-1.5 font-mono text-3xl font-bold tabular-nums tracking-tight text-foreground">
                   ${monthlySavings.toLocaleString()}
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
@@ -144,9 +151,9 @@ export function RoiCalculator() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-border bg-background/60 px-4 py-3 text-xs text-muted-foreground">
+            <div className="mt-6 rounded-xl border border-border bg-card/60 px-4 py-3 text-xs text-muted-foreground">
               {copy.recommendedLabel}:{" "}
-              <span className="font-semibold text-foreground">{recommendedTier}</span>
+              <span className="font-semibold text-primary">{recommendedTier}</span>
             </div>
 
             <Button

@@ -15,20 +15,19 @@ export function Pricing() {
     <Section id="pricing">
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
-      <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:items-start">
-        {copy.plans.map((plan, i) => (
-          <Reveal key={plan.id} delay={i * 0.07}>
+      <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-start">
+        {copy.plans.map((plan, i) => {
+          const cardBody = (
             <div
               onPointerMove={handleSpotlightMove}
               className={cn(
-                "glass spotlight-card relative h-full rounded-3xl p-7 transition-colors",
-                plan.featured && "border-primary/45 lg:-mt-4 lg:pb-10",
+                "spotlight-card relative h-full rounded-[23px] p-7 transition-colors",
+                plan.featured ? "bg-[#0e1017]/95 lg:pb-10" : "glass",
               )}
-              style={plan.featured ? { boxShadow: "var(--shadow-glow)" } : undefined}
             >
               {plan.featured ? (
                 <span
-                  className="absolute -top-3 left-7 rounded-full px-3 py-1 font-mono text-[11px] font-medium text-primary-foreground"
+                  className="mb-4 inline-block rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-primary-foreground"
                   style={{ backgroundImage: "var(--gradient-brand)" }}
                 >
                   {copy.popularBadge}
@@ -69,8 +68,31 @@ export function Pricing() {
                 ))}
               </ul>
             </div>
-          </Reveal>
-        ))}
+          );
+
+          return (
+            <Reveal key={plan.id} delay={i * 0.07} className={cn(plan.featured && "lg:-mt-4")}>
+              {plan.featured ? (
+                <div
+                  className="relative overflow-hidden rounded-3xl p-px"
+                  style={{ boxShadow: "var(--shadow-glow)" }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-[120%] animate-spin-slow opacity-70"
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg, transparent 0deg, oklch(0.74 0.175 52) 60deg, oklch(0.79 0.135 202) 130deg, transparent 200deg)",
+                    }}
+                  />
+                  {cardBody}
+                </div>
+              ) : (
+                cardBody
+              )}
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );
