@@ -37,9 +37,12 @@ export function Testimonials() {
                 </div>
 
                 {/* Code-diff style Before / After comparison */}
-                <div className="mt-5 overflow-hidden rounded-xl border border-border bg-[#090a0e] font-mono text-xs">
-                  <div className="border-b border-border/80 border-l-2 border-l-rose-400/70 bg-rose-500/[0.05] px-3.5 py-2.5">
-                    <span className="text-[10px] uppercase tracking-wider text-rose-300/80">
+                <div
+                  className="mt-5 overflow-hidden rounded-xl border border-border font-mono text-xs"
+                  style={{ backgroundColor: "var(--surface-code)" }}
+                >
+                  <div className="border-b border-border/80 border-l-2 border-l-rose-500/70 bg-rose-500/[0.06] px-3.5 py-2.5">
+                    <span className="text-[10px] uppercase tracking-wider text-rose-500">
                       - {copy.beforeLabel}
                     </span>
                     <p className="mt-1 font-sans text-xs leading-relaxed text-muted-foreground sm:text-sm">

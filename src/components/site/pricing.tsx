@@ -22,8 +22,9 @@ export function Pricing() {
               onPointerMove={handleSpotlightMove}
               className={cn(
                 "spotlight-card relative h-full rounded-[23px] p-7 transition-colors",
-                plan.featured ? "bg-[#0e1017]/95 lg:pb-10" : "glass",
+                plan.featured ? "lg:pb-10" : "glass",
               )}
+              style={plan.featured ? { backgroundColor: "var(--surface-featured)" } : undefined}
             >
               {plan.featured ? (
                 <span

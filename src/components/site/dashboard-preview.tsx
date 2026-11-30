@@ -9,7 +9,7 @@ const kpiIcons = [CircleDollarSign, Users, Zap];
 const feedIcons = [Bot, CalendarCheck, Zap];
 
 export function DashboardPreview() {
-  const { locale } = useSite();
+  const { locale, theme } = useSite();
   const copy = siteCopy[locale].hero;
   const [activeTabId, setActiveTabId] = useState<"ops" | "ai" | "clinic">("ops");
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
@@ -133,17 +133,33 @@ export function DashboardPreview() {
                   })}
                 </div>
 
-                {/* Interactive Bar Chart */}
-                <div className="rounded-xl border border-border bg-card/65 p-4">
+                {/* Interactive Bar Chart (with architectural baseline grid in Daylight mode) */}
+                <div className="relative rounded-xl border border-border bg-card/75 p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium">{activeTab.chartTitle}</p>
-                    <span className="rounded-md border border-border/80 bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium">{activeTab.chartTitle}</p>
+                      <span className="hidden rounded border border-border bg-secondary/60 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground sm:inline">
+                        {theme === "dark" ? "Telemetry" : "Blueprint"}
+                      </span>
+                    </div>
+                    <span className="rounded-md border border-border/80 bg-background/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                       {hoveredBar !== null
                         ? `W${hoveredBar + 1}: ${activeTab.bars[hoveredBar]}%`
                         : activeTab.chartPeriod}
                     </span>
                   </div>
-                  <div className="mt-5 flex h-36 items-end gap-1.5 sm:gap-2">
+                  <div className="relative mt-5 flex h-36 items-end gap-1.5 sm:gap-2">
+                    {theme === "light" ? (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex flex-col justify-between"
+                      >
+                        <span className="border-b border-dashed border-border/80" />
+                        <span className="border-b border-dashed border-border/80" />
+                        <span className="border-b border-dashed border-border/80" />
+                        <span className="border-b border-border" />
+                      </div>
+                    ) : null}
                     {activeTab.bars.map((h, i) => (
                       <div
                         key={i}
@@ -160,18 +176,21 @@ export function DashboardPreview() {
                             ease: [0.16, 1, 0.3, 1],
                           }}
                           className={cn(
-                            "w-full rounded-t-[5px] transition-all duration-200",
-                            hoveredBar === i && "ring-1 ring-white/50",
+                            "w-full transition-all duration-200",
+                            theme === "dark"
+                              ? "rounded-t-[5px]"
+                              : "rounded-t-[3px] border-t-2 border-primary",
+                            hoveredBar === i && "ring-1 ring-primary/60",
                           )}
                           style={{
                             backgroundImage:
                               "linear-gradient(180deg, var(--color-primary), color-mix(in oklab, var(--color-accent) 65%, transparent))",
                             opacity:
                               hoveredBar === null
-                                ? 0.4 + (i / activeTab.bars.length) * 0.6
+                                ? 0.45 + (i / activeTab.bars.length) * 0.55
                                 : hoveredBar === i
                                   ? 1
-                                  : 0.3,
+                                  : 0.32,
                           }}
                         />
                       </div>

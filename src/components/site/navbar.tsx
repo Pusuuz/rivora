@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, ArrowRight, Globe2 } from "lucide-react";
+import { Menu, X, ArrowRight, Globe2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteCopy } from "@/data/site";
 import { useSite, type Locale } from "@/lib/site-context";
@@ -13,9 +13,16 @@ const locales: Array<{ code: Locale; label: string }> = [
   { code: "uz", label: "UZ" },
 ];
 
+const themeLabels: Record<Locale, { dark: string; light: string }> = {
+  en: { dark: "Obsidian", light: "Daylight" },
+  ru: { dark: "Тёмная", light: "Светлая" },
+  uz: { dark: "Tungi", light: "Kunduzgi" },
+};
+
 export function Navbar() {
-  const { locale, setLocale } = useSite();
+  const { locale, setLocale, theme, toggleTheme } = useSite();
   const copy = siteCopy[locale].nav;
+  const tLabels = themeLabels[locale];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -33,8 +40,8 @@ export function Navbar() {
         className={cn(
           "mx-auto flex w-full max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-5",
           scrolled
-            ? "glass border-white/12 shadow-[0_14px_44px_-16px_rgba(0,0,0,0.92)]"
-            : "border border-white/[0.07] bg-background/55 backdrop-blur-xl",
+            ? "glass shadow-[0_14px_44px_-16px_rgba(0,0,0,0.35)]"
+            : "border border-border bg-background/65 backdrop-blur-xl",
         )}
       >
         <a href="#top" className="shrink-0 focus-visible:outline-none">
@@ -46,16 +53,53 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-[var(--surface-hover-tint)] hover:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          {/* Theme Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-card/80 px-2.5 font-mono text-[11px] font-medium text-foreground transition-all hover:border-primary/45"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {theme === "dark" ? (
+                <motion.span
+                  key="moon"
+                  initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.22 }}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <Moon className="size-3.5 text-primary" />
+                  <span className="hidden lg:inline">{tLabels.dark}</span>
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="sun"
+                  initial={{ rotate: 60, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: -60, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.22 }}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <Sun className="size-3.5 text-primary" />
+                  <span className="hidden lg:inline">{tLabels.light}</span>
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+
+          {/* Language Switcher */}
           <div
-            className="flex items-center rounded-xl border border-border bg-card/70 p-0.5"
+            className="flex items-center rounded-xl border border-border bg-card/80 p-0.5"
             role="group"
             aria-label="Language switcher"
           >
@@ -94,15 +138,30 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-9 cursor-pointer place-items-center rounded-xl border border-border bg-card/60 text-foreground md:hidden"
-        >
-          {open ? <X className="size-4" /> : <Menu className="size-4" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="grid size-9 cursor-pointer place-items-center rounded-xl border border-border bg-card/70 text-foreground"
+          >
+            {theme === "dark" ? (
+              <Moon className="size-4 text-primary" />
+            ) : (
+              <Sun className="size-4 text-primary" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-9 cursor-pointer place-items-center rounded-xl border border-border bg-card/70 text-foreground"
+          >
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -120,13 +179,13 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+                  className="rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-[var(--surface-hover-tint)] hover:text-foreground"
                 >
                   {link.label}
                 </a>
               ))}
 
-              <div className="my-2 flex items-center justify-between rounded-xl border border-border bg-card/60 px-3 py-2">
+              <div className="my-2 flex items-center justify-between rounded-xl border border-border bg-card/70 px-3 py-2">
                 <span className="flex items-center gap-2 text-xs text-muted-foreground">
                   <Globe2 className="size-3.5 text-primary" />
                   Language

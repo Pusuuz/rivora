@@ -197,7 +197,7 @@ export function Contact() {
                     type="button"
                     onClick={() => setSelectedOffer(null)}
                     aria-label={copy.clearSelection}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-muted-foreground transition-colors hover:bg-[var(--surface-hover-tint)] hover:text-foreground"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -266,7 +266,7 @@ export function Contact() {
               </div>
 
               {formError ? (
-                <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-red-300">
+                <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
                   {formError}
                 </div>
               ) : null}

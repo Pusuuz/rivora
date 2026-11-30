@@ -115,7 +115,10 @@ export function Products() {
               </p>
 
               {/* Compact embedded SDK snippet */}
-              <div className="mt-5 rounded-2xl border border-border bg-[#090a0e] p-3.5 font-mono text-[11px] leading-relaxed">
+              <div
+                className="mt-5 rounded-2xl border border-border p-3.5 font-mono text-[11px] leading-relaxed"
+                style={{ backgroundColor: "var(--surface-code)" }}
+              >
                 <div className="mb-1.5 flex items-center gap-1.5 text-[10px] text-muted-foreground">
                   <Code2 className="size-3 text-primary" />
                   <span>{product.id}.config.ts</span>

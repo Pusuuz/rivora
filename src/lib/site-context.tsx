@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Locale = "en" | "ru" | "uz";
+export type Theme = "dark" | "light";
 
 type SiteContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  theme: Theme;
+  toggleTheme: () => void;
   selectedOffer: string | null;
   setSelectedOffer: (offer: string | null) => void;
   selectOfferAndScroll: (offer: string) => void;
@@ -12,17 +15,25 @@ type SiteContextValue = {
 
 const SiteContext = createContext<SiteContextValue | null>(null);
 
-const STORAGE_KEY = "rivora_locale";
+const LOCALE_KEY = "rivora_locale";
+const THEME_KEY = "rivora_theme";
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
+  const [theme, setThemeState] = useState<Theme>("dark");
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "ru" || saved === "uz") {
-        setLocaleState(saved);
+      const savedLocale = window.localStorage.getItem(LOCALE_KEY);
+      if (savedLocale === "en" || savedLocale === "ru" || savedLocale === "uz") {
+        setLocaleState(savedLocale);
+      }
+
+      const savedTheme = window.localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setThemeState(savedTheme);
+        document.documentElement.classList.toggle("light", savedTheme === "light");
       }
     } catch {
       // Ignore storage errors in restricted contexts
@@ -32,10 +43,23 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(LOCALE_KEY, next);
     } catch {
       // Ignore storage errors
     }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: Theme = prev === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("light", next === "light");
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   }, []);
 
   const selectOfferAndScroll = useCallback((offer: string) => {
@@ -51,6 +75,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       value={{
         locale,
         setLocale,
+        theme,
+        toggleTheme,
         selectedOffer,
         setSelectedOffer,
         selectOfferAndScroll,

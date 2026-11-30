@@ -92,7 +92,7 @@ export function Services() {
                       "relative cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors",
                       selected
                         ? "border-primary/50 text-primary-foreground"
-                        : "border-border bg-card/50 text-muted-foreground hover:border-white/20 hover:text-foreground",
+                        : "border-border bg-card/50 text-muted-foreground hover:border-primary/35 hover:text-foreground",
                     )}
                   >
                     {selected ? (

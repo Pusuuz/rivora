@@ -131,7 +131,10 @@ export function Process() {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-[#090a0e] p-4 font-mono text-xs">
+            <div
+              className="overflow-hidden rounded-2xl border border-border p-4 font-mono text-xs"
+              style={{ backgroundColor: "var(--surface-code)" }}
+            >
               <div className="flex items-center justify-between border-b border-border/80 pb-2.5 text-[10px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <Terminal className="size-3.5 text-primary" />
@@ -151,7 +154,7 @@ export function Process() {
                     key={line}
                     className="flex items-start gap-2 text-[11px] text-muted-foreground"
                   >
-                    <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-[var(--syntax-str)]" />
                     <span>{line}</span>
                   </p>
                 ))}

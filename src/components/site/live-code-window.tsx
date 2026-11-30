@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Play, RotateCw, Terminal } from "lucide-react";
+import { CheckCircle2, MoonStar, Play, RotateCw, SunMedium, Terminal } from "lucide-react";
 import { useSite, type Locale } from "@/lib/site-context";
 import { cn } from "@/lib/utils";
 
@@ -17,12 +17,12 @@ type ScriptTab = {
 };
 
 const tokenClasses: Record<TokenKind, string> = {
-  kw: "text-primary",
-  fn: "text-accent",
-  str: "text-emerald-300",
-  num: "text-amber-300",
-  type: "text-violet-300",
-  comment: "text-muted-foreground/60 italic",
+  kw: "text-[var(--syntax-kw)] font-medium",
+  fn: "text-[var(--syntax-fn)]",
+  str: "text-[var(--syntax-str)]",
+  num: "text-[var(--syntax-num)]",
+  type: "text-[var(--syntax-type)]",
+  comment: "text-muted-foreground/65 italic",
   plain: "text-foreground/90",
 };
 
@@ -450,7 +450,7 @@ const scriptsByLocale: Record<Locale, ScriptTab[]> = {
 };
 
 export function LiveCodeWindow() {
-  const { locale } = useSite();
+  const { locale, theme } = useSite();
   const tabs = scriptsByLocale[locale];
   const [activeTabId, setActiveTabId] = useState("workflow");
   const [activeLine, setActiveLine] = useState(2);
@@ -495,7 +495,10 @@ export function LiveCodeWindow() {
         aria-hidden="true"
       />
 
-      <div className="glass relative overflow-hidden rounded-2xl border border-white/12 bg-[#0b0c11]/95 shadow-[0_30px_90px_-24px_rgba(0,0,0,0.95)]">
+      <div
+        className="glass relative overflow-hidden rounded-2xl border border-border"
+        style={{ backgroundColor: "var(--surface-code)" }}
+      >
         {/* Top animated specular line */}
         <div
           className="pointer-events-none absolute inset-x-10 top-0 h-px opacity-85"
@@ -504,7 +507,7 @@ export function LiveCodeWindow() {
         />
 
         {/* IDE Titlebar & File Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-white/[0.02] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-[var(--surface-hover-tint)] px-3.5 py-2.5">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-rose-500/80" />
             <span className="size-2.5 rounded-full bg-amber-400/80" />
@@ -570,7 +573,7 @@ export function LiveCodeWindow() {
                   onClick={() => setActiveLine(idx)}
                   className={cn(
                     "relative flex w-full cursor-pointer items-start rounded-md px-2 py-0.5 text-left transition-colors duration-200",
-                    isActive ? "bg-primary/[0.11]" : "hover:bg-white/[0.03]",
+                    isActive ? "bg-primary/[0.12]" : "hover:bg-[var(--surface-hover-tint)]",
                   )}
                 >
                   {isActive ? (
@@ -597,15 +600,23 @@ export function LiveCodeWindow() {
         </AnimatePresence>
 
         {/* Live Output Terminal Drawer */}
-        <div className="border-t border-border bg-black/45 px-4 py-3 font-mono text-[11px]">
+        <div
+          className="border-t border-border px-4 py-3 font-mono text-[11px]"
+          style={{ backgroundColor: "var(--surface-terminal)" }}
+        >
           <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wider text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Terminal className="size-3 text-accent" />
-              rivora-runtime · {script.badge}
+              rivora-{theme} · {script.badge}
             </span>
-            <span className="inline-flex items-center gap-1 text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 text-[var(--syntax-str)]">
+              {theme === "dark" ? (
+                <MoonStar className="size-3" />
+              ) : (
+                <SunMedium className="size-3" />
+              )}
               <RotateCw className="size-2.5 animate-spin" style={{ animationDuration: "5s" }} />
-              streaming
+              {theme === "dark" ? "autonomous" : "daylight-ui"}
             </span>
           </div>
 

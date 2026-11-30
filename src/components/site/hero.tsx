@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Moon, PlayCircle, Sparkles, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteCopy } from "@/data/site";
 import { useSite } from "@/lib/site-context";
@@ -7,7 +7,7 @@ import { LiveCodeWindow } from "./live-code-window";
 import { DashboardPreview } from "./dashboard-preview";
 
 export function Hero() {
-  const { locale } = useSite();
+  const { locale, theme } = useSite();
   const copy = siteCopy[locale].hero;
 
   return (
@@ -15,10 +15,10 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pb-28 sm:pt-36"
     >
-      {/* Atmospheric volcanic obsidian mesh + dot matrix backdrop */}
+      {/* Dark mode: dot-matrix starfield; Light mode: architectural blueprint grid */}
       <div className="mesh-bg pointer-events-none absolute inset-0 opacity-95" aria-hidden="true" />
       <div
-        className="dot-matrix pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,#000_35%,transparent_100%)]"
+        className="hero-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,#000_35%,transparent_100%)]"
         aria-hidden="true"
       />
 
@@ -117,8 +117,17 @@ export function Hero() {
                 </p>
               </div>
               <div className="px-3 text-center lg:text-left">
-                <p className="font-mono text-sm font-bold text-foreground">UZ · RU · EN</p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">AI Native</p>
+                <p className="inline-flex items-center gap-1.5 font-mono text-sm font-bold text-foreground">
+                  {theme === "dark" ? (
+                    <Moon className="size-3.5 text-primary" />
+                  ) : (
+                    <Sun className="size-3.5 text-primary" />
+                  )}
+                  <span>UZ · RU · EN</span>
+                </p>
+                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                  {theme === "dark" ? "Night Ops Ready" : "Daylight Studio"}
+                </p>
               </div>
             </motion.div>
           </div>

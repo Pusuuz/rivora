@@ -115,7 +115,10 @@ export function RoiCalculator() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-[#090a0e]/90 p-6 sm:p-7">
+          <div
+            className="relative overflow-hidden rounded-2xl border border-primary/30 p-6 sm:p-7"
+            style={{ backgroundColor: "var(--surface-code)" }}
+          >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
                 <Calculator className="size-3.5" />

@@ -137,13 +137,85 @@
   --sidebar-border: oklch(1 0 0 / 8.5%);
   --sidebar-ring: oklch(0.74 0.175 52);
 
+  --surface-glass-top: oklch(1 0 0 / 0.052);
+  --surface-glass-bottom: oklch(1 0 0 / 0.016);
+  --surface-code: oklch(0.102 0.009 265);
+  --surface-terminal: oklch(0.082 0.008 265);
+  --surface-featured: oklch(0.138 0.011 265);
+  --surface-hover-tint: oklch(1 0 0 / 0.06);
+
+  --syntax-kw: oklch(0.76 0.175 52);
+  --syntax-fn: oklch(0.79 0.135 202);
+  --syntax-str: oklch(0.78 0.145 155);
+  --syntax-num: oklch(0.82 0.15 78);
+  --syntax-type: oklch(0.76 0.15 295);
+
   --gradient-brand: linear-gradient(135deg, oklch(0.73 0.19 42), oklch(0.81 0.15 72) 52%, oklch(0.79 0.135 202));
+  --gradient-heading: linear-gradient(180deg, oklch(0.99 0.004 250), oklch(0.74 0.015 260));
   --gradient-mesh:
     radial-gradient(58% 50% at 14% 12%, oklch(0.74 0.175 52 / 0.19), transparent 72%),
     radial-gradient(52% 48% at 86% 10%, oklch(0.79 0.135 202 / 0.16), transparent 72%),
     radial-gradient(65% 45% at 50% 95%, oklch(0.66 0.15 305 / 0.10), transparent 76%);
   --shadow-glow: 0 28px 90px -28px oklch(0.74 0.175 52 / 0.36);
   --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.06) inset, 0 28px 64px -32px oklch(0 0 0 / 0.95);
+}
+
+html.light {
+  color-scheme: light;
+  --background: oklch(0.974 0.007 82);
+  --foreground: oklch(0.17 0.016 262);
+  --card: oklch(0.994 0.003 82);
+  --card-foreground: oklch(0.17 0.016 262);
+  --popover: oklch(0.994 0.003 82);
+  --popover-foreground: oklch(0.17 0.016 262);
+  --primary: oklch(0.58 0.19 38);
+  --primary-foreground: oklch(0.99 0.003 85);
+  --secondary: oklch(0.935 0.009 82);
+  --secondary-foreground: oklch(0.19 0.016 262);
+  --muted: oklch(0.935 0.009 82);
+  --muted-foreground: oklch(0.45 0.018 260);
+  --accent: oklch(0.51 0.135 208);
+  --accent-foreground: oklch(0.99 0.003 85);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.99 0.003 85);
+  --border: oklch(0.18 0.015 260 / 10%);
+  --input: oklch(0.18 0.015 260 / 15%);
+  --ring: oklch(0.58 0.19 38);
+  --chart-1: oklch(0.58 0.19 38);
+  --chart-2: oklch(0.51 0.135 208);
+  --chart-3: oklch(0.65 0.16 62);
+  --chart-4: oklch(0.45 0.018 260);
+  --chart-5: oklch(0.86 0.01 82);
+  --sidebar: oklch(0.99 0.004 82);
+  --sidebar-foreground: oklch(0.17 0.016 262);
+  --sidebar-primary: oklch(0.58 0.19 38);
+  --sidebar-primary-foreground: oklch(0.99 0.003 85);
+  --sidebar-accent: oklch(0.935 0.009 82);
+  --sidebar-accent-foreground: oklch(0.19 0.016 262);
+  --sidebar-border: oklch(0.18 0.015 260 / 10%);
+  --sidebar-ring: oklch(0.58 0.19 38);
+
+  --surface-glass-top: oklch(1 0 0 / 0.88);
+  --surface-glass-bottom: oklch(0.985 0.005 82 / 0.72);
+  --surface-code: oklch(0.995 0.002 85);
+  --surface-terminal: oklch(0.952 0.008 82);
+  --surface-featured: oklch(0.998 0.002 85);
+  --surface-hover-tint: oklch(0.18 0.015 260 / 0.05);
+
+  --syntax-kw: oklch(0.54 0.20 35);
+  --syntax-fn: oklch(0.46 0.14 215);
+  --syntax-str: oklch(0.46 0.14 152);
+  --syntax-num: oklch(0.55 0.17 58);
+  --syntax-type: oklch(0.48 0.16 290);
+
+  --gradient-brand: linear-gradient(135deg, oklch(0.56 0.20 36), oklch(0.66 0.17 58) 52%, oklch(0.50 0.14 208));
+  --gradient-heading: linear-gradient(180deg, oklch(0.15 0.016 262), oklch(0.36 0.018 260));
+  --gradient-mesh:
+    radial-gradient(60% 50% at 12% 10%, oklch(0.75 0.14 50 / 0.17), transparent 72%),
+    radial-gradient(52% 48% at 88% 8%, oklch(0.70 0.12 205 / 0.15), transparent 72%),
+    radial-gradient(65% 45% at 50% 95%, oklch(0.72 0.10 295 / 0.09), transparent 76%);
+  --shadow-glow: 0 24px 64px -24px oklch(0.58 0.19 38 / 0.28);
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.9) inset, 0 18px 48px -26px oklch(0.22 0.02 260 / 0.16);
 }
 
 @layer base {
@@ -157,6 +229,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    transition:
+      background-color 0.35s ease,
+      color 0.3s ease;
   }
 
   h1,
@@ -171,13 +246,13 @@
   }
 
   ::selection {
-    background: oklch(0.74 0.175 52 / 0.32);
+    background: oklch(0.74 0.175 52 / 0.28);
   }
 }
 
 @utility glass {
-  background: linear-gradient(180deg, oklch(1 0 0 / 0.048), oklch(1 0 0 / 0.015));
-  border: 1px solid oklch(1 0 0 / 0.09);
+  background: linear-gradient(180deg, var(--surface-glass-top), var(--surface-glass-bottom));
+  border: 1px solid var(--color-border);
   backdrop-filter: blur(20px) saturate(135%);
   box-shadow: var(--shadow-card);
 }
@@ -190,13 +265,13 @@
     background-color 0.35s ease;
   &:hover {
     transform: translateY(-3px);
-    border-color: oklch(0.74 0.175 52 / 0.42);
+    border-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
     box-shadow: var(--shadow-glow);
   }
 }
 
 @utility text-gradient {
-  background: linear-gradient(180deg, oklch(0.99 0.004 250), oklch(0.74 0.015 260));
+  background: var(--gradient-heading);
   background-clip: text;
   color: transparent;
 }
@@ -211,20 +286,21 @@
   background-image: var(--gradient-mesh);
 }
 
-@utility dot-matrix {
-  background-image: radial-gradient(oklch(1 0 0 / 0.11) 1px, transparent 1px);
+/* Dark mode shows starfield dots; Light mode transforms into an architectural blueprint grid */
+@utility hero-pattern {
+  background-image: radial-gradient(oklch(1 0 0 / 0.12) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
-@utility grid-lines {
+html.light .hero-pattern {
   background-image:
-    linear-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(oklch(0.20 0.02 260 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.20 0.02 260 / 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 @utility hairline {
-  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.15), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-foreground) 16%, transparent), transparent);
 }
 
 @utility spotlight-card {
@@ -239,8 +315,8 @@
     transition: opacity 0.35s ease;
     background: radial-gradient(
       340px circle at var(--mx, 50%) var(--my, 50%),
-      oklch(0.74 0.175 52 / 0.14),
-      oklch(0.79 0.135 202 / 0.05) 46%,
+      color-mix(in oklab, var(--color-primary) 14%, transparent),
+      color-mix(in oklab, var(--color-accent) 6%, transparent) 46%,
       transparent 72%
     );
   }
