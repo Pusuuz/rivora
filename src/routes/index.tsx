@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteProvider } from "@/lib/site-context";
 import { Navbar } from "@/components/site/navbar";
+import { ScrollChrome } from "@/components/site/scroll-chrome";
 import { Hero } from "@/components/site/hero";
 import { TrustedBy } from "@/components/site/trusted";
 import { Services } from "@/components/site/services";
@@ -7,6 +9,7 @@ import { Process } from "@/components/site/process";
 import { Products } from "@/components/site/products";
 import { WhyRivora } from "@/components/site/why";
 import { Stats } from "@/components/site/stats";
+import { RoiCalculator } from "@/components/site/roi-calculator";
 import { Testimonials } from "@/components/site/testimonials";
 import { Pricing } from "@/components/site/pricing";
 import { Faq } from "@/components/site/faq";
@@ -33,22 +36,26 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="relative min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <Hero />
-        <TrustedBy />
-        <Services />
-        <Process />
-        <Products />
-        <WhyRivora />
-        <Stats />
-        <Testimonials />
-        <Pricing />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <SiteProvider>
+      <div className="relative min-h-screen bg-background">
+        <ScrollChrome />
+        <Navbar />
+        <main>
+          <Hero />
+          <TrustedBy />
+          <Services />
+          <Process />
+          <Products />
+          <WhyRivora />
+          <Stats />
+          <RoiCalculator />
+          <Testimonials />
+          <Pricing />
+          <Faq />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </SiteProvider>
   );
 }

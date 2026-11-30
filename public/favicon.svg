@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rivora-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B0F19" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#rivora-grad)" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="10" y="10" width="44" height="44" rx="12" fill="url(#rivora-grad)" fill-opacity="0.14" />
+  <path
+    d="M21 44V21a2 2 0 0 1 2-2h11a7.5 7.5 0 0 1 3 14.37L44 44"
+    stroke="url(#rivora-grad)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,28 +1,26 @@
-import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  Bot,
-  CalendarCheck,
-  CircleDollarSign,
-  Users,
-  Zap,
-} from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, Bot, CalendarCheck, CircleDollarSign, Users, Zap } from "lucide-react";
+import { siteCopy } from "@/data/site";
+import { useSite } from "@/lib/site-context";
+import { cn } from "@/lib/utils";
 
-const bars = [38, 54, 46, 72, 61, 88, 76, 96, 84, 100, 92, 78];
-
-const activity = [
-  { icon: Bot, text: "AI assistant qualified 12 new leads", time: "2m" },
-  { icon: CalendarCheck, text: "34 appointments confirmed via Telegram", time: "14m" },
-  { icon: Zap, text: "Invoice workflow completed automatically", time: "38m" },
-];
+const kpiIcons = [CircleDollarSign, Users, Zap];
+const feedIcons = [Bot, CalendarCheck, Zap];
 
 export function DashboardPreview() {
+  const { locale } = useSite();
+  const copy = siteCopy[locale].hero;
+  const [activeTabId, setActiveTabId] = useState<"ops" | "ai" | "clinic">("ops");
+  const [hoveredBar, setHoveredBar] = useState<number | null>(null);
+
+  const activeTab = copy.tabs.find((t) => t.id === activeTabId) ?? copy.tabs[0]!;
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40, rotateX: 12 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      style={{ perspective: 1200 }}
+      initial={{ opacity: 0, y: 36 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className="relative mx-auto w-full max-w-5xl"
     >
       <div
@@ -32,146 +30,241 @@ export function DashboardPreview() {
       />
 
       <div className="glass relative overflow-hidden rounded-2xl p-2 sm:rounded-3xl sm:p-3">
-        <div className="rounded-xl border border-border bg-background/70 sm:rounded-2xl">
-          {/* window bar */}
-          <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="size-2.5 rounded-full bg-destructive/70" />
-            <span className="size-2.5 rounded-full bg-chart-4/60" />
-            <span className="size-2.5 rounded-full bg-accent/70" />
-            <div className="ml-3 hidden min-w-0 flex-1 items-center gap-2 sm:flex">
-              <span className="truncate rounded-md border border-border bg-secondary/50 px-2.5 py-1 text-[11px] text-muted-foreground">
-                app.rivora.uz / operations
+        <div
+          className="pointer-events-none absolute inset-x-12 top-0 h-px opacity-80"
+          style={{ backgroundImage: "var(--gradient-brand)" }}
+          aria-hidden="true"
+        />
+
+        <div className="rounded-xl border border-border bg-background/80 sm:rounded-2xl">
+          {/* Window header + interactive module switcher */}
+          <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3">
+            <div className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-destructive/75" />
+              <span className="size-2.5 rounded-full bg-amber-400/75" />
+              <span className="size-2.5 rounded-full bg-accent/80" />
+            </div>
+
+            <div className="hidden min-w-0 items-center gap-2 lg:flex">
+              <span className="truncate rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+                {copy.previewUrl}
               </span>
             </div>
-            <span className="ml-auto rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[10px] font-medium text-accent">
-              Live
+
+            <div
+              className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-card/70 p-0.5 sm:ml-auto"
+              role="tablist"
+              aria-label="Preview modules"
+            >
+              {copy.tabs.map((tab) => {
+                const selected = tab.id === activeTab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setHoveredBar(null);
+                      setActiveTabId(tab.id);
+                    }}
+                    className={cn(
+                      "relative cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors",
+                      selected
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="hero-preview-tab"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-lg bg-primary shadow-sm"
+                      />
+                    ) : null}
+                    <span className="relative">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="hidden items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-accent sm:inline-flex">
+              <span className="size-1.5 animate-pulse rounded-full bg-accent" />
+              {copy.liveLabel}
             </span>
           </div>
 
-          <div className="grid gap-3 p-3 sm:p-4 lg:grid-cols-[1fr_260px]">
-            <div className="space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {[
-                  { label: "Revenue", value: "$284,120", delta: "+18.4%", icon: CircleDollarSign },
-                  { label: "Active clients", value: "1,248", delta: "+6.2%", icon: Users },
-                  { label: "Hours saved", value: "3,940", delta: "+24.1%", icon: Zap },
-                ].map((kpi, i) => (
-                  <motion.div
-                    key={kpi.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 + i * 0.12, duration: 0.6 }}
-                    className="rounded-xl border border-border bg-card/60 p-3"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-muted-foreground">{kpi.label}</span>
-                      <kpi.icon className="size-3.5 text-muted-foreground" />
-                    </div>
-                    <p className="mt-2 text-lg font-semibold tracking-tight">{kpi.value}</p>
-                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-accent">
-                      <ArrowUpRight className="size-3" />
-                      {kpi.delta}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="rounded-xl border border-border bg-card/60 p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium">Automation throughput</p>
-                  <span className="text-[11px] text-muted-foreground">Last 12 weeks</span>
-                </div>
-                <div className="mt-5 flex h-32 items-end gap-1.5 sm:gap-2">
-                  {bars.map((h, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${h}%` }}
-                      transition={{ delay: 0.8 + i * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                      className="flex-1 rounded-t-[4px]"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(180deg, var(--color-primary), color-mix(in oklab, var(--color-accent) 60%, transparent))",
-                        opacity: 0.35 + (i / bars.length) * 0.65,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="rounded-xl border border-border bg-card/60 p-4">
-                <p className="text-sm font-medium">AI activity</p>
-                <div className="mt-3 space-y-3">
-                  {activity.map((item, i) => (
-                    <motion.div
-                      key={item.text}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 1 + i * 0.18, duration: 0.6 }}
-                      className="flex items-start gap-2.5"
-                    >
-                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-border bg-secondary/60">
-                        <item.icon className="size-3 text-primary" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[12px] leading-snug text-muted-foreground">{item.text}</p>
-                        <span className="text-[10px] text-muted-foreground/60">{item.time} ago</span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-border bg-card/60 p-4">
-                <p className="text-sm font-medium">Process health</p>
-                {[
-                  { label: "CRM sync", v: 96 },
-                  { label: "Billing bot", v: 88 },
-                  { label: "Clinic queue", v: 74 },
-                ].map((row, i) => (
-                  <div key={row.label} className="mt-3">
-                    <div className="flex justify-between text-[11px] text-muted-foreground">
-                      <span>{row.label}</span>
-                      <span>{row.v}%</span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${locale}-${activeTab.id}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="grid gap-3 p-3 sm:p-4 lg:grid-cols-[1fr_280px]"
+            >
+              <div className="space-y-3">
+                {/* KPI Row */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {activeTab.kpis.map((kpi, i) => {
+                    const Icon = kpiIcons[i] ?? Zap;
+                    return (
                       <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${row.v}%` }}
-                        transition={{ delay: 1.2 + i * 0.15, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                        className="h-full rounded-full"
-                        style={{ backgroundImage: "var(--gradient-brand)" }}
-                      />
-                    </div>
+                        key={kpi.label}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.05, duration: 0.35 }}
+                        className="rounded-xl border border-border bg-card/65 p-3.5 transition-colors hover:border-primary/35"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] text-muted-foreground">{kpi.label}</span>
+                          <Icon className="size-3.5 text-primary" />
+                        </div>
+                        <p className="mt-2 font-mono text-xl font-semibold tracking-tight">
+                          {kpi.value}
+                        </p>
+                        <span className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-accent">
+                          <ArrowUpRight className="size-3" />
+                          {kpi.delta}
+                        </span>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Interactive Bar Chart */}
+                <div className="rounded-xl border border-border bg-card/65 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium">{activeTab.chartTitle}</p>
+                    <span className="rounded-md border border-border/80 bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                      {hoveredBar !== null
+                        ? `W${hoveredBar + 1}: ${activeTab.bars[hoveredBar]}%`
+                        : activeTab.chartPeriod}
+                    </span>
                   </div>
-                ))}
+                  <div className="mt-5 flex h-36 items-end gap-1.5 sm:gap-2">
+                    {activeTab.bars.map((h, i) => (
+                      <div
+                        key={i}
+                        onMouseEnter={() => setHoveredBar(i)}
+                        onMouseLeave={() => setHoveredBar(null)}
+                        className="group relative flex h-full flex-1 items-end"
+                      >
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${h}%` }}
+                          transition={{
+                            delay: i * 0.025,
+                            duration: 0.5,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className={cn(
+                            "w-full rounded-t-[5px] transition-all duration-200",
+                            hoveredBar === i && "ring-1 ring-white/50",
+                          )}
+                          style={{
+                            backgroundImage:
+                              "linear-gradient(180deg, var(--color-primary), color-mix(in oklab, var(--color-accent) 65%, transparent))",
+                            opacity:
+                              hoveredBar === null
+                                ? 0.4 + (i / activeTab.bars.length) * 0.6
+                                : hoveredBar === i
+                                  ? 1
+                                  : 0.3,
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+
+              {/* Right Sidebar */}
+              <div className="space-y-3">
+                <div className="rounded-xl border border-border bg-card/65 p-4">
+                  <p className="text-sm font-medium">{activeTab.feedTitle}</p>
+                  <div className="mt-3 space-y-3">
+                    {activeTab.feed.map((item, i) => {
+                      const Icon = feedIcons[i] ?? Bot;
+                      return (
+                        <motion.div
+                          key={item.text}
+                          initial={{ opacity: 0, x: 8 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.06 + i * 0.06, duration: 0.35 }}
+                          className="flex items-start gap-2.5"
+                        >
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-border bg-secondary/70">
+                            <Icon className="size-3 text-primary" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[12px] leading-snug text-foreground/85">
+                              {item.text}
+                            </p>
+                            <span className="font-mono text-[10px] text-muted-foreground/70">
+                              {item.time}
+                            </span>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-border bg-card/65 p-4">
+                  <p className="text-sm font-medium">{activeTab.healthTitle}</p>
+                  {activeTab.health.map((row, i) => (
+                    <div key={row.label} className="mt-3">
+                      <div className="flex justify-between text-[11px] text-muted-foreground">
+                        <span>{row.label}</span>
+                        <span className="font-mono text-foreground/90">{row.value}%</span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${row.value}%` }}
+                          transition={{
+                            delay: 0.1 + i * 0.06,
+                            duration: 0.65,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="h-full rounded-full"
+                          style={{ backgroundImage: "var(--gradient-brand)" }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* floating glass cards */}
+      {/* Floating telemetry pills positioned cleanly within viewport */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.4, duration: 0.7 }}
-        className="glass absolute top-1/3 -left-24 hidden animate-float rounded-2xl p-3 xl:block"
+        transition={{ delay: 0.75, duration: 0.55 }}
+        className="glass absolute top-1/3 -left-8 hidden animate-float rounded-2xl px-4 py-3 2xl:-left-14 xl:block"
       >
-        <p className="text-[11px] text-muted-foreground">Response time</p>
-        <p className="text-lg font-semibold tracking-tight">0.8s</p>
+        <p className="text-[11px] text-muted-foreground">{copy.floatingLeftLabel}</p>
+        <p className="mt-0.5 font-mono text-lg font-semibold tracking-tight">
+          {copy.floatingLeftValue}
+        </p>
       </motion.div>
+
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.6, duration: 0.7 }}
-        style={{ animationDelay: "1.5s" }}
-        className="glass absolute -right-24 bottom-16 hidden animate-float rounded-2xl p-3 xl:block"
+        transition={{ delay: 0.9, duration: 0.55 }}
+        style={{ animationDelay: "1.4s" }}
+        className="glass absolute -right-8 bottom-14 hidden animate-float rounded-2xl px-4 py-3 2xl:-right-14 xl:block"
       >
-        <p className="text-[11px] text-muted-foreground">Tasks automated today</p>
-        <p className="text-lg font-semibold tracking-tight text-accent">1,392</p>
+        <p className="text-[11px] text-muted-foreground">{copy.floatingRightLabel}</p>
+        <p className="mt-0.5 font-mono text-lg font-semibold tracking-tight text-accent">
+          {copy.floatingRightValue}
+        </p>
       </motion.div>
     </motion.div>
   );

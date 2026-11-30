@@ -1,45 +1,46 @@
 import { Check } from "lucide-react";
-import { pricing } from "@/data/site";
+import { siteCopy } from "@/data/site";
+import { useSite } from "@/lib/site-context";
+import { handleSpotlightMove } from "@/lib/spotlight";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./reveal";
-import { cn } from "@/lib/utils";
 
 export function Pricing() {
+  const { locale, selectOfferAndScroll } = useSite();
+  const copy = siteCopy[locale].pricing;
+
   return (
     <Section id="pricing">
-      <SectionHeading
-        eyebrow="Pricing"
-        title="Start with what your business needs"
-        description="Choose a starting point or talk to us about a custom solution. Every project is scoped around your actual business requirements."
-      />
+      <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
       <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:items-start">
-        {pricing.map((plan, i) => (
-          <Reveal key={plan.name} delay={i * 0.08}>
+        {copy.plans.map((plan, i) => (
+          <Reveal key={plan.id} delay={i * 0.07}>
             <div
+              onPointerMove={handleSpotlightMove}
               className={cn(
-                "glass relative h-full rounded-3xl p-7",
-                plan.featured && "border-primary/40 lg:-mt-4 lg:pb-10",
+                "glass spotlight-card relative h-full rounded-3xl p-7 transition-colors",
+                plan.featured && "border-primary/45 lg:-mt-4 lg:pb-10",
               )}
               style={plan.featured ? { boxShadow: "var(--shadow-glow)" } : undefined}
             >
               {plan.featured ? (
                 <span
-                  className="absolute -top-3 left-7 rounded-full px-3 py-1 text-[11px] font-medium text-primary-foreground"
+                  className="absolute -top-3 left-7 rounded-full px-3 py-1 font-mono text-[11px] font-medium text-primary-foreground"
                   style={{ backgroundImage: "var(--gradient-brand)" }}
                 >
-                  Most chosen
+                  {copy.popularBadge}
                 </span>
               ) : null}
 
-              <h3 className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+              <h3 className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 {plan.name}
               </h3>
 
               <p className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-semibold tracking-tight">{plan.price}</span>
-
+                <span className="font-display text-4xl font-bold tracking-tight">{plan.price}</span>
                 <span className="text-xs text-muted-foreground">{plan.cadence}</span>
               </p>
 
@@ -48,11 +49,12 @@ export function Pricing() {
               </p>
 
               <Button
-                className="mt-6 w-full"
+                type="button"
+                className="mt-6 h-11 w-full rounded-xl"
                 variant={plan.featured ? "default" : "outline"}
-                asChild
+                onClick={() => selectOfferAndScroll(`${plan.name} (${plan.price})`)}
               >
-                <a href="#contact">{plan.cta}</a>
+                {plan.cta}
               </Button>
 
               <ul className="mt-7 space-y-3">

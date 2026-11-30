@@ -4,24 +4,24 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { faqs } from "@/data/site";
+import { siteCopy } from "@/data/site";
+import { useSite } from "@/lib/site-context";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./reveal";
 
 export function Faq() {
+  const { locale } = useSite();
+  const copy = siteCopy[locale].faq;
+
   return (
     <Section id="faq">
-      <SectionHeading
-        eyebrow="FAQ"
-        title="Questions before starting a project"
-        description="A few things businesses usually want to know before working with RIVORA."
-      />
+      <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
       <Reveal className="mx-auto mt-12 max-w-3xl">
         <Accordion type="single" collapsible className="glass rounded-3xl px-6 py-2">
-          {faqs.map((item) => (
+          {copy.items.map((item) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
-              <AccordionTrigger className="text-left text-sm font-medium hover:no-underline sm:text-base">
+              <AccordionTrigger className="cursor-pointer text-left text-sm font-medium hover:no-underline sm:text-base">
                 {item.question}
               </AccordionTrigger>
 
