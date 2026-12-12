@@ -286,8 +286,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       floatingLeftValue: "0.8s",
       floatingRightLabel: "Tasks automated today",
       floatingRightValue: "1,392",
-      previewUrl: "app.rivora.uz / command-center",
-      liveLabel: "Live",
+      previewUrl: "demo / command-center",
+      liveLabel: "Demo data",
       tabs: [
         {
           id: "ops",
@@ -638,10 +638,10 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       hrsUnit: "hrs",
     },
     cases: {
-      eyebrow: "Impact blueprints",
-      title: "How companies transform daily operations with RIVORA",
+      eyebrow: "Example scenarios",
+      title: "How RIVORA can change daily operations",
       description:
-        "Concrete before-and-after operational architectures we deploy across clinics, retail brands, and service teams.",
+        "Illustrative before-and-after scenarios for clinics, retail brands, and service teams. These are target outcomes, not guaranteed results.",
       beforeLabel: "Before",
       afterLabel: "With RIVORA",
       items: [
@@ -652,18 +652,18 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Unified Telegram booking bot + Rivora Clinic CRM with 24h automated reminders and doctor slot sync.",
           impact: "Faster booking confirmation and dramatically fewer missed appointments.",
-          metric: "-43%",
-          metricLabel: "Patient no-shows",
+          metric: "↓ No-shows",
+          metricLabel: "Target outcome",
         },
         {
           sector: "Sales · B2B & Retail",
           title: "Instant omnichannel lead qualification",
           before: "Leads wait hours for a reply outside working hours and drop off to competitors.",
           solution:
-            "24/7 trilingual AI assistant qualifies budget/need in 0.8s and pushes hot deals straight to managers.",
+            "24/7 trilingual AI assistant qualifies budget/need within seconds and pushes hot deals straight to managers.",
           impact: "Every inquiry receives an instant, accurate answer in UZ, RU, or EN.",
-          metric: "< 1 min",
-          metricLabel: "First response time",
+          metric: "Quick reply",
+          metricLabel: "Target outcome",
         },
         {
           sector: "Operations · Distribution & ERP",
@@ -672,8 +672,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Custom ERP dashboard syncing stock movements, supplier orders, and automated daily Telegram reports.",
           impact: "Leadership sees live margins and low-stock alerts without manual spreadsheets.",
-          metric: "18 hrs",
-          metricLabel: "Saved per manager/wk",
+          metric: "↓ Manual work",
+          metricLabel: "Target outcome",
         },
         {
           sector: "People · Growing Teams",
@@ -682,8 +682,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Rivora HR portal with automated onboarding tasks, document vault, and transparent KPI metrics.",
           impact: "Consistent onboarding and clear accountability across departments.",
-          metric: "3x",
-          metricLabel: "Faster onboarding",
+          metric: "↑ Consistency",
+          metricLabel: "Target outcome",
         },
       ],
     },
@@ -793,7 +793,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: "Start today",
       title: "Tell us what you want to automate",
       description:
-        "Share your bottleneck or desired module. We'll respond within 2 business hours with a clear architecture recommendation.",
+        "Share your bottleneck or desired module. We'll reply within one business day with a clear next step.",
       channels: [
         {
           label: "Email",
@@ -805,7 +805,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       ],
       guaranteeTitle: "What happens next?",
       guaranteeBody:
-        "1. Instant confirmation via Telegram & email · 2. 20-minute workflow audit call · 3. Fixed-scope blueprint & timeline within 48 hours.",
+        "1. We register your request and notify our team · 2. Short workflow discovery call · 3. Scope, timeline and estimate within 2–3 business days.",
       selectedPrefix: "Selected package / module:",
       clearSelection: "Clear",
       fields: {
@@ -895,7 +895,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           updated: "Updated 2026",
           paragraphs: [
             "RIVORA collects only the contact and project details you voluntarily submit through our form (name, company, email, phone/Telegram, and project description) after explicit consent.",
-            "Inquiries are stored in our access-controlled Supabase database and dispatched internally via Telegram Bot API so our engineering team can respond within 2 business hours.",
+            "Inquiries are stored in our access-controlled Supabase database and dispatched internally via Telegram Bot API so our team can respond to you.",
             "We retain lead records only for active consultation and project delivery (up to 12 months if inactive) and never sell or share them with advertisers. Email madaminochilov08@gmail.com anytime to export or delete your data.",
           ],
         },
@@ -946,8 +946,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       floatingLeftValue: "0.8с",
       floatingRightLabel: "Задач автоматизировано сегодня",
       floatingRightValue: "1,392",
-      previewUrl: "app.rivora.uz / command-center",
-      liveLabel: "Онлайн",
+      previewUrl: "demo / command-center",
+      liveLabel: "Демо-данные",
       tabs: [
         {
           id: "ops",
@@ -1299,9 +1299,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     cases: {
       eyebrow: "Сценарии внедрения",
-      title: "Как компании меняют ежедневную работу с RIVORA",
+      title: "Как RIVORA может изменить ежедневную работу",
       description:
-        "Конкретные схемы трансформации «До и После», которые мы разворачиваем в клиниках, ритейле и сервисных компаниях.",
+        "Иллюстративные схемы «До и После» для клиник, ритейла и сервисных компаний. Это целевые сценарии, а не гарантированные результаты.",
       beforeLabel: "Было",
       afterLabel: "С RIVORA",
       items: [
@@ -1312,18 +1312,18 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Telegram-бот записи + Rivora Clinic CRM с авто-напоминаниями за 24 часа и синхронизацией врачей.",
           impact: "Быстрая запись и резкое сокращение пустых окон в расписании.",
-          metric: "-43%",
-          metricLabel: "Неявок пациентов",
+          metric: "↓ Неявки",
+          metricLabel: "Целевой результат",
         },
         {
           sector: "Продажи · B2B и Ритейл",
           title: "Мгновенная квалификация лидов 24/7",
           before: "Клиенты ждут ответа часами вечером или в выходные и уходят к конкурентам.",
           solution:
-            "Мультиязычный AI-ассистент отвечает за 0.8с, выясняет запрос и передаёт горячий лид менеджеру.",
+            "Мультиязычный AI-ассистент отвечает за секунды, выясняет запрос и передаёт горячий лид менеджеру.",
           impact: "Каждое обращение мгновенно обрабатывается на UZ, RU или EN.",
-          metric: "< 1 мин",
-          metricLabel: "Первый ответ клиенту",
+          metric: "Быстрый ответ",
+          metricLabel: "Целевой результат",
         },
         {
           sector: "Операционка · Склад и Дистрибуция",
@@ -1332,8 +1332,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Кастомный ERP-дашборд с движением товара, закупками и утренней сводкой руководителю в Telegram.",
           impact: "Прозрачная маржа и контроль остатков без ручных отчётов.",
-          metric: "18 ч",
-          metricLabel: "Экономия в неделю",
+          metric: "↓ Рутина",
+          metricLabel: "Целевой результат",
         },
         {
           sector: "Команда · Растущий бизнес",
@@ -1342,8 +1342,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Портал Rivora HR с пошаговой адаптацией, базой документов и понятной аналитикой задач.",
           impact: "Быстрый выход новичков на план и управляемость отделов.",
-          metric: "3x",
-          metricLabel: "Быстрее онбординг",
+          metric: "↑ Порядок",
+          metricLabel: "Целевой результат",
         },
       ],
     },
@@ -1452,7 +1452,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: "Контакты",
       title: "Расскажите, что нужно автоматизировать",
       description:
-        "Опишите вашу задачу или выберите нужный модуль — мы ответим в течение 2 рабочих часов с конкретным планом.",
+        "Опишите вашу задачу или выберите нужный модуль — мы ответим в течение рабочего дня и предложим следующий шаг.",
       channels: [
         {
           label: "Email",
@@ -1464,7 +1464,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       ],
       guaranteeTitle: "Что будет дальше?",
       guaranteeBody:
-        "1. Мгновенная регистрация заявки · 2. Разбор ваших процессов за 20 минут · 3. Прозрачная смета и план запуска за 48 часов.",
+        "1. Заявка фиксируется, команда получает уведомление · 2. Короткий созвон по вашим процессам · 3. Объём работ, сроки и смета в течение 2–3 рабочих дней.",
       selectedPrefix: "Выбранный пакет / модуль:",
       clearSelection: "Сбросить",
       fields: {
@@ -1605,8 +1605,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       floatingLeftValue: "0.8s",
       floatingRightLabel: "Bugun bajarilgan vazifalar",
       floatingRightValue: "1,392",
-      previewUrl: "app.rivora.uz / command-center",
-      liveLabel: "Jonli",
+      previewUrl: "demo / command-center",
+      liveLabel: "Demo ma’lumotlar",
       tabs: [
         {
           id: "ops",
@@ -1975,10 +1975,10 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       hrsUnit: "soat",
     },
     cases: {
-      eyebrow: "Amaliy yechimlar",
-      title: "Kompaniyalar RIVORA bilan ishini qanday o‘zgartiradi",
+      eyebrow: "Namunaviy stsenariylar",
+      title: "RIVORA kundalik ishni qanday o‘zgartirishi mumkin",
       description:
-        "Klinikalar, savdo va xizmat ko‘rsatish jamoalarida joriy qilinadigan aniq «Avval va Keyin» arxitekturalari.",
+        "Klinikalar, savdo va xizmat ko‘rsatish jamoalari uchun «Avval va Keyin» ko‘rinishidagi namunaviy stsenariylar. Bu maqsadli natijalar, kafolatlangan natija emas.",
       beforeLabel: "Avval",
       afterLabel: "RIVORA bilan",
       items: [
@@ -1990,18 +1990,18 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Telegram qabul boti + Rivora Clinic CRM 24 soatlik eslatmalar va shifokorlar jadvali bilan.",
           impact: "Tezroq qabulga yozish va bemor kelmay qolishining keskin kamayishi.",
-          metric: "-43%",
-          metricLabel: "Kelmay qolish holatlari",
+          metric: "↓ Kelmaslik",
+          metricLabel: "Maqsadli natija",
         },
         {
           sector: "Savdo · B2B va Riteyl",
           title: "24/7 tezkor lid saralash",
           before: "Mijozlar kechqurun yoki dam olish kuni javob kutib raqobatchiga ketib qoladi.",
           solution:
-            "Uch tilli AI yordamchi 0.8 soniyada javob beradi, ehtiyojni aniqlaydi va tayyor lidni menejerga uzatadi.",
+            "Uch tilli AI yordamchi soniyalar ichida javob beradi, ehtiyojni aniqlaydi va tayyor lidni menejerga uzatadi.",
           impact: "Har bir murojaatga UZ, RU yoki EN tilida darhol aniq javob.",
-          metric: "< 1 daq",
-          metricLabel: "Birinchi javob tezligi",
+          metric: "Tez javob",
+          metricLabel: "Maqsadli natija",
         },
         {
           sector: "Operatsiyalar · Ombor va Distribyutsiya",
@@ -2011,8 +2011,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Tovar harakati, xaridlar va rahbar uchun kunlik Telegram hisobotli maxsus ERP panel.",
           impact: "Qo‘lda hisobotlarsiz jonli marja va qoldiq nazorati.",
-          metric: "18 soat",
-          metricLabel: "Haftalik tejalgan vaqt",
+          metric: "↓ Qo‘lda ish",
+          metricLabel: "Maqsadli natija",
         },
         {
           sector: "Jamoa · O‘sayotgan biznes",
@@ -2021,8 +2021,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           solution:
             "Qadamba-qadam onboarding, hujjatlar ombori va shaffof KPI ko‘rsatkichli Rivora HR portali.",
           impact: "Yangi xodimlarning tez natijaga chiqishi va aniq nazorat.",
-          metric: "3x",
-          metricLabel: "Tezroq moslashuv",
+          metric: "↑ Tezlik",
+          metricLabel: "Maqsadli natija",
         },
       ],
     },
@@ -2132,7 +2132,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       eyebrow: "Bog‘lanish",
       title: "Nimani avtomatlashtirmoqchisiz?",
       description:
-        "Vazifangizni yozib qoldiring — 2 ish soati ichida aniq yechim va taxminiy reja bilan aloqaga chiqamiz.",
+        "Vazifangizni yozib qoldiring — bir ish kuni ichida aloqaga chiqib, keyingi qadamni taklif qilamiz.",
       channels: [
         {
           label: "Email",
@@ -2144,7 +2144,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       ],
       guaranteeTitle: "Keyingi qadamlar:",
       guaranteeBody:
-        "1. Murojaat darhol qayd etiladi · 2. 20 daqiqalik jarayon auditi · 3. 48 soat ichida aniq smeta va muddat rejasi.",
+        "1. Murojaat qayd etiladi, jamoa xabardor qilinadi · 2. Jarayonlar bo‘yicha qisqa suhbat · 3. 2–3 ish kuni ichida ish hajmi, muddat va smeta.",
       selectedPrefix: "Tanlangan paket / modul:",
       clearSelection: "Tozalash",
       fields: {
