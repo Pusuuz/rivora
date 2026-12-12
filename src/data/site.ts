@@ -801,7 +801,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           href: "mailto:madaminochilov08@gmail.com",
         },
         { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
-        { label: "Headquarters", value: "Tashkent, Uzbekistan" },
+        { label: "Location", value: "Remote team · Tashkent, Uzbekistan" },
       ],
       guaranteeTitle: "What happens next?",
       guaranteeBody:
@@ -1460,7 +1460,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           href: "mailto:madaminochilov08@gmail.com",
         },
         { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
-        { label: "Офис", value: "Ташкент, Узбекистан" },
+        { label: "Локация", value: "Работаем удалённо · Ташкент, Узбекистан" },
       ],
       guaranteeTitle: "Что будет дальше?",
       guaranteeBody:
@@ -2140,7 +2140,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           href: "mailto:madaminochilov08@gmail.com",
         },
         { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
-        { label: "Manzil", value: "Toshkent, O‘zbekiston" },
+        { label: "Joylashuv", value: "Masofaviy · Toshkent, O‘zbekiston" },
       ],
       guaranteeTitle: "Keyingi qadamlar:",
       guaranteeBody:
