@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "@tanstack/react-router";
 
 export type Locale = "en" | "ru" | "uz";
 export type Theme = "dark" | "light";
@@ -25,6 +26,7 @@ export function SiteProvider({
   children: ReactNode;
   initialLocale?: Locale | undefined;
 }) {
+  const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>(initialLocale ?? "en");
   const [theme, setThemeState] = useState<Theme>("dark");
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
@@ -52,19 +54,24 @@ export function SiteProvider({
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem(LOCALE_KEY, next);
-      const p = window.location.pathname;
-      if (p === "/" || p === "/en" || p === "/ru" || p === "/uz") {
-        window.history.replaceState(null, "", `/${next}`);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      setLocaleState(next);
+      document.documentElement.lang = next;
+      try {
+        window.localStorage.setItem(LOCALE_KEY, next);
+        const p = window.location.pathname;
+        if (p === "/" || p === "/en" || p === "/ru" || p === "/uz") {
+          // Update the URL through the router and keep the scroll position,
+          // so switching language does not throw the visitor back to the top.
+          void router.navigate({ to: `/${next}`, replace: true, resetScroll: false });
+        }
+      } catch {
+        // Ignore storage/history errors
       }
-    } catch {
-      // Ignore storage/history errors
-    }
-  }, []);
+    },
+    [router],
+  );
 
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => {
