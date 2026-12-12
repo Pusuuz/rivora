@@ -70,7 +70,7 @@ export const submitContact = createServerFn({ method: "POST" })
       console.error("Supabase environment variables are missing");
       return {
         success: false,
-        error: "Server storage is not configured. Please contact hello@rivora.uz.",
+        error: "Server storage is not configured. Please contact madaminochilov08@gmail.com.",
       };
     }
 

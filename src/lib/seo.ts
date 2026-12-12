@@ -1,7 +1,7 @@
 import { siteCopy } from "@/data/site";
 import type { Locale } from "@/lib/site-context";
 
-const SITE_URL = "https://rivora.uz";
+const SITE_URL = "https://pusuuz-rivora.madaminochilov08.workers.dev";
 
 const seoMeta: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   en: {
@@ -37,13 +37,13 @@ export function buildLocaleHead(locale: Locale, canonicalPath: string) {
         name: "RIVORA",
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.svg`,
-        email: "hello@rivora.uz",
+        email: "madaminochilov08@gmail.com",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Tashkent",
           addressCountry: "UZ",
         },
-        sameAs: ["https://t.me/rivora_uz"],
+        sameAs: ["https://t.me/Madamin_IUT"],
       },
       {
         "@type": "FAQPage",

@@ -795,8 +795,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       description:
         "Share your bottleneck or desired module. We'll respond within 2 business hours with a clear architecture recommendation.",
       channels: [
-        { label: "Email", value: "hello@rivora.uz", href: "mailto:hello@rivora.uz" },
-        { label: "Telegram", value: "@rivora_uz", href: "https://t.me/rivora_uz" },
+        {
+          label: "Email",
+          value: "madaminochilov08@gmail.com",
+          href: "mailto:madaminochilov08@gmail.com",
+        },
+        { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
         { label: "Headquarters", value: "Tashkent, Uzbekistan" },
       ],
       guaranteeTitle: "What happens next?",
@@ -892,7 +896,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           paragraphs: [
             "RIVORA collects only the contact and project details you voluntarily submit through our form (name, company, email, phone/Telegram, and project description) after explicit consent.",
             "Inquiries are stored in our access-controlled Supabase database and dispatched internally via Telegram Bot API so our engineering team can respond within 2 business hours.",
-            "We retain lead records only for active consultation and project delivery (up to 12 months if inactive) and never sell or share them with advertisers. Email hello@rivora.uz anytime to export or delete your data.",
+            "We retain lead records only for active consultation and project delivery (up to 12 months if inactive) and never sell or share them with advertisers. Email madaminochilov08@gmail.com anytime to export or delete your data.",
           ],
         },
         terms: {
@@ -1450,8 +1454,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       description:
         "Опишите вашу задачу или выберите нужный модуль — мы ответим в течение 2 рабочих часов с конкретным планом.",
       channels: [
-        { label: "Email", value: "hello@rivora.uz", href: "mailto:hello@rivora.uz" },
-        { label: "Telegram", value: "@rivora_uz", href: "https://t.me/rivora_uz" },
+        {
+          label: "Email",
+          value: "madaminochilov08@gmail.com",
+          href: "mailto:madaminochilov08@gmail.com",
+        },
+        { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
         { label: "Офис", value: "Ташкент, Узбекистан" },
       ],
       guaranteeTitle: "Что будет дальше?",
@@ -1547,7 +1555,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           paragraphs: [
             "RIVORA собирает только те контактные данные, которые вы добровольно отправляете после явного согласия (имя, компания, email, телефон/Telegram и описание задачи).",
             "Заявки сохраняются в защищённой базе Supabase (с включённым RLS) и пересылаются во внутренний канал команды через Telegram Bot API для оперативного ответа.",
-            "Данные хранятся на срок консультации и не дольше 12 месяцев при отсутствии активного проекта, и никогда не передаются рекламным сетям. Для удаления напишите на hello@rivora.uz.",
+            "Данные хранятся на срок консультации и не дольше 12 месяцев при отсутствии активного проекта, и никогда не передаются рекламным сетям. Для удаления напишите на madaminochilov08@gmail.com.",
           ],
         },
         terms: {
@@ -2126,8 +2134,12 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       description:
         "Vazifangizni yozib qoldiring — 2 ish soati ichida aniq yechim va taxminiy reja bilan aloqaga chiqamiz.",
       channels: [
-        { label: "Email", value: "hello@rivora.uz", href: "mailto:hello@rivora.uz" },
-        { label: "Telegram", value: "@rivora_uz", href: "https://t.me/rivora_uz" },
+        {
+          label: "Email",
+          value: "madaminochilov08@gmail.com",
+          href: "mailto:madaminochilov08@gmail.com",
+        },
+        { label: "Telegram", value: "@Madamin_IUT", href: "https://t.me/Madamin_IUT" },
         { label: "Manzil", value: "Toshkent, O‘zbekiston" },
       ],
       guaranteeTitle: "Keyingi qadamlar:",
@@ -2223,7 +2235,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           paragraphs: [
             "RIVORA faqat sizning aniq roziligingiz asosida yuborilgan ma’lumotlarni (ism, kompaniya, email, telefon/Telegram va loyiha tavsifi) qabul qiladi.",
             "Murojaatlar RLS bilan himoyalangan Supabase bazasida saqlanadi va tezkor javob berish uchun Telegram Bot API orqali muhandislar jamoamizga yuboriladi.",
-            "Ma’lumotlar maslahat davrida (faol bo‘lmasa ko‘pi bilan 12 oy) saqlanadi va uchinchi shaxslarga sotilmaydi. O‘chirish uchun hello@rivora.uz manziliga yozing.",
+            "Ma’lumotlar maslahat davrida (faol bo‘lmasa ko‘pi bilan 12 oy) saqlanadi va uchinchi shaxslarga sotilmaydi. O‘chirish uchun madaminochilov08@gmail.com manziliga yozing.",
           ],
         },
         terms: {

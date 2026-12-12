@@ -16,4 +16,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://rivora.uz/sitemap.xml
+Sitemap: https://pusuuz-rivora.madaminochilov08.workers.dev/sitemap.xml
