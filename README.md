@@ -1,3 +1,5 @@
+ 
+
 # RIVORA Web Platform & Lead CRM
 
 Marketing platform, interactive product showcase, localized SEO routes (`/`, `/en`, `/ru`, `/uz`), and lead management CRM (`/admin`) for **RIVORA**.
