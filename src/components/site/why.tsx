@@ -12,7 +12,7 @@ export function WhyRivora() {
     <Section>
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
-      <div className="mt-14 grid gap-4 sm:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {copy.items.map((item, i) => {
           const Icon = advantageIcons[i] ?? advantageIcons[0]!;
           return (

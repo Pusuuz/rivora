@@ -102,7 +102,7 @@ export function DashboardPreview() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="grid gap-3 p-3 sm:p-4 lg:grid-cols-[1fr_280px]"
+              className="grid grid-cols-1 gap-3 p-3 sm:p-4 lg:grid-cols-[1fr_280px]"
             >
               <div className="space-y-3">
                 {/* KPI Row */}

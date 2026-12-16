@@ -12,7 +12,7 @@ export function Testimonials() {
     <Section id="cases">
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
-      <div className="mt-14 grid gap-4 md:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
         {copy.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.06}>
             <article
@@ -21,7 +21,7 @@ export function Testimonials() {
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
                       {item.sector}
                     </p>
@@ -29,7 +29,7 @@ export function Testimonials() {
                   </div>
 
                   <div className="shrink-0 rounded-xl border border-primary/35 bg-primary/10 px-3 py-1.5 text-right">
-                    <p className="font-mono text-lg font-bold leading-none text-primary">
+                    <p className="font-mono text-sm font-bold leading-none text-primary sm:text-lg">
                       {item.metric}
                     </p>
                     <p className="mt-1 text-[10px] text-muted-foreground">{item.metricLabel}</p>

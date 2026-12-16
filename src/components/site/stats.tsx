@@ -53,7 +53,7 @@ export function Stats() {
   return (
     <section className="relative px-5 py-12 sm:px-8 md:py-16">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="glass grid gap-8 rounded-3xl p-8 sm:grid-cols-2 sm:p-12 lg:grid-cols-4">
+        <div className="glass grid grid-cols-1 gap-8 rounded-3xl p-8 sm:grid-cols-2 sm:p-12 lg:grid-cols-4">
           {items.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.07}>
               <div className="text-center sm:text-left">

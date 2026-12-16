@@ -15,7 +15,7 @@ export function Pricing() {
     <Section id="pricing">
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
-      <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-start">
+      <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:items-start">
         {copy.plans.map((plan, i) => {
           const cardBody = (
             <div

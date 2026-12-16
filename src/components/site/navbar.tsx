@@ -48,7 +48,7 @@ export function Navbar() {
           <Logo />
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {copy.links.map((link) => (
             <a
               key={link.href}
@@ -60,7 +60,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {/* Theme Mode Toggle */}
           <button
             type="button"
@@ -138,7 +138,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={toggleTheme}
@@ -171,7 +171,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="glass mx-auto mt-2 w-full max-w-6xl rounded-2xl p-3 md:hidden"
+            className="glass mx-auto mt-2 w-full max-w-6xl rounded-2xl p-3 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {copy.links.map((link) => (

@@ -514,7 +514,7 @@ export function LiveCodeWindow() {
             <span className="size-2.5 rounded-full bg-emerald-400/80" />
           </div>
 
-          <div className="flex items-center gap-1 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-1">
             {tabs.map((tab) => {
               const selected = tab.id === script.id;
               return (
@@ -526,7 +526,7 @@ export function LiveCodeWindow() {
                     setActiveLine(1);
                   }}
                   className={cn(
-                    "relative cursor-pointer rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors",
+                    "relative shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors",
                     selected ? "text-foreground" : "text-muted-foreground/75 hover:text-foreground",
                   )}
                 >

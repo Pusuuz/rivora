@@ -33,7 +33,7 @@ export function RoiCalculator() {
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
       <Reveal className="mt-12">
-        <div className="glass relative grid gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="glass relative grid grid-cols-1 gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div
             className="pointer-events-none absolute inset-x-12 top-0 h-px opacity-70"
             style={{ backgroundImage: "var(--gradient-brand)" }}
@@ -130,7 +130,7 @@ export function RoiCalculator() {
               </span>
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 <p className="text-xs text-muted-foreground">{copy.hoursSavedLabel}</p>
                 <p className="text-brand-gradient mt-1.5 font-mono text-3xl font-bold tabular-nums tracking-tight">

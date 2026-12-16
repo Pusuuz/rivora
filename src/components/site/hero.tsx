@@ -24,7 +24,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-6xl">
         {/* Asymmetric split hero */}
-        <div className="grid gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-10">
           <div className="text-center lg:text-left">
             <motion.a
               href="#products"
@@ -106,13 +106,13 @@ export function Hero() {
             >
               <div className="px-3 text-center lg:text-left">
                 <p className="font-mono text-sm font-bold text-primary">{copy.floatingLeftValue}</p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">
                   {copy.floatingLeftLabel}
                 </p>
               </div>
               <div className="px-3 text-center lg:text-left">
                 <p className="font-mono text-sm font-bold text-accent">{copy.floatingRightValue}</p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">
                   {copy.floatingRightLabel}
                 </p>
               </div>
@@ -125,7 +125,7 @@ export function Hero() {
                   )}
                   <span>UZ · RU · EN</span>
                 </p>
-                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">
                   {theme === "dark" ? "Night Ops Ready" : "Daylight Studio"}
                 </p>
               </div>

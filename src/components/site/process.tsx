@@ -70,7 +70,7 @@ export function Process() {
             />
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-5">
             {copy.steps.map((step, i) => {
               const selected = i === active;
               return (
@@ -113,7 +113,7 @@ export function Process() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="glass mt-5 grid gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
+            className="glass mt-5 grid grid-cols-1 gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
           >
             <div>
               <div className="flex items-center gap-3">

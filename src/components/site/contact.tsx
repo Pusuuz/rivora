@@ -127,7 +127,7 @@ export function Contact() {
     <Section id="contact">
       <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+      <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
         <Reveal>
           <div className="space-y-3">
             {copy.channels.map((channel, i) => {
@@ -142,7 +142,7 @@ export function Contact() {
                     <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
                       {channel.label}
                     </p>
-                    <p className="mt-1 truncate text-sm font-medium text-foreground">
+                    <p className="mt-1 text-sm font-medium text-foreground [overflow-wrap:anywhere]">
                       {channel.value}
                     </p>
                   </div>
@@ -230,7 +230,7 @@ export function Contact() {
                 </div>
               ) : null}
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="name">{copy.fields.nameLabel}</Label>
                   <Input

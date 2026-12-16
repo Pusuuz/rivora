@@ -62,7 +62,7 @@ export function Services() {
 
   return (
     <Section id="services">
-      <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
         {/* Sticky Editorial Left Rail */}
         <div className="lg:sticky lg:top-28">
           <Reveal>
@@ -111,7 +111,7 @@ export function Services() {
         </div>
 
         {/* Right Architectural Grid */}
-        <motion.div layout className="grid gap-3.5 sm:grid-cols-2">
+        <motion.div layout className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {entries.map(({ item, idx, Icon, meta }) => (
               <motion.article

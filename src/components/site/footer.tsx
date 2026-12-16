@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border/50 px-5 pb-8 pt-16 sm:px-8">
       <div className="mx-auto w-full max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <a href="#top" className="inline-block">
               <Logo />
@@ -49,7 +49,7 @@ export function Footer() {
                         <button
                           type="button"
                           onClick={() => setOpenLegal(link.legal ?? null)}
-                          className="cursor-pointer text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
+                          className="cursor-pointer text-left text-sm [overflow-wrap:anywhere] text-muted-foreground transition-colors hover:text-foreground"
                         >
                           {link.label}
                         </button>
@@ -76,7 +76,7 @@ export function Footer() {
             © {new Date().getFullYear()} RIVORA. {copy.rights}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <button
               type="button"
               onClick={() => setOpenLegal("privacy")}

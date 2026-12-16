@@ -86,7 +86,7 @@ export function Products() {
               duration: 0.3,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="glass relative grid gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-2 lg:items-center"
+            className="glass relative grid grid-cols-1 gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-2 lg:items-center"
           >
             <div
               className="pointer-events-none absolute inset-x-12 top-0 h-px opacity-75"
@@ -141,7 +141,7 @@ export function Products() {
               </button>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {product.metrics.map((metric) => (
                 <div key={metric.label} className="rounded-2xl border border-border bg-card/70 p-5">
                   <p className="text-brand-gradient font-mono text-2xl font-bold tracking-tight">
